@@ -1,100 +1,33 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import catalog from './content/catalog.json'
+import vestidoNara from './content/descriptions/vestido-nara.md?raw'
+import blazerLume from './content/descriptions/blazer-lume.md?raw'
+import topIris from './content/descriptions/top-iris.md?raw'
+import saiaPonto from './content/descriptions/saia-ponto.md?raw'
+import bolsaRastro from './content/descriptions/bolsa-rastro.md?raw'
+import camisaFluxo from './content/descriptions/camisa-fluxo.md?raw'
+import brincoPentagrama from './content/descriptions/brinco-pentagrama-gotico.md?raw'
+import colarAnkh from './content/descriptions/colar-cruz-ankh.md?raw'
+import correntePentagrama from './content/descriptions/corrente-tripla-pentagrama.md?raw'
+import luvasArrastao from './content/descriptions/luvas-arrastao.md?raw'
 
-const INSTAGRAM_URL = 'https://www.instagram.com/lojakyullia/'
+const descriptions = {
+  'vestido-nara': vestidoNara,
+  'blazer-lume': blazerLume,
+  'top-iris': topIris,
+  'saia-ponto': saiaPonto,
+  'bolsa-rastro': bolsaRastro,
+  'camisa-fluxo': camisaFluxo,
+  'brinco-pentagrama-gotico': brincoPentagrama,
+  'colar-cruz-ankh': colarAnkh,
+  'corrente-tripla-pentagrama': correntePentagrama,
+  'luvas-arrastao': luvasArrastao,
+}
 
-const products = [
-  {
-    id: 1,
-    name: 'Vestido Nara',
-    category: 'Vestidos',
-    price: 249.9,
-    installment: '3x sem juros',
-    badge: 'novo drop',
-    code: 'KY · 001',
-    image:
-      'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=1000&q=86',
-  },
-  {
-    id: 2,
-    name: 'Blazer Lume',
-    category: 'Conjuntos',
-    price: 319.9,
-    installment: '3x sem juros',
-    badge: 'editorial',
-    code: 'KY · 002',
-    image:
-      'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1000&q=86',
-  },
-  {
-    id: 3,
-    name: 'Top Íris',
-    category: 'Tops',
-    price: 129.9,
-    installment: '3x sem juros',
-    badge: 'best seller',
-    code: 'KY · 003',
-    image:
-      'https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=1000&q=86',
-  },
-  {
-    id: 4,
-    name: 'Saia Ponto',
-    category: 'Saias',
-    price: 189.9,
-    installment: '3x sem juros',
-    badge: 'últimas peças',
-    code: 'KY · 004',
-    image:
-      'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=1000&q=86',
-  },
-  {
-    id: 5,
-    name: 'Bolsa Rastro',
-    category: 'Acessórios',
-    price: 159.9,
-    installment: '3x sem juros',
-    badge: 'novo drop',
-    code: 'KY · 005',
-    image:
-      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1000&q=86',
-  },
-  {
-    id: 6,
-    name: 'Camisa Fluxo',
-    category: 'Tops',
-    price: 179.9,
-    installment: '3x sem juros',
-    badge: 'editorial',
-    code: 'KY · 006',
-    image:
-      'https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?auto=format&fit=crop&w=1000&q=86',
-  },
-]
-
-const categories = ['Tudo', 'Vestidos', 'Conjuntos', 'Tops', 'Saias', 'Acessórios']
-
-const feedImages = [
-  {
-    src: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=86',
-    alt: 'Editorial de moda com look preto e textura urbana',
-    label: 'look 01 / cidade',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=86',
-    alt: 'Modelo usando look vermelho em fundo neutro',
-    label: 'look 02 / presença',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=86',
-    alt: 'Look casual com camisa clara e calça de alfaiataria',
-    label: 'look 03 / leve',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=86',
-    alt: 'Editorial de moda em preto e branco',
-    label: 'look 04 / noite',
-  },
-]
+const products = catalog.products.map((product) => ({
+  ...product,
+  description: descriptions[product.slug] || '',
+}))
 
 function Icon({ name, size = 18 }) {
   const common = {
@@ -110,16 +43,9 @@ function Icon({ name, size = 18 }) {
   }
 
   const paths = {
-    bag: <><path d="M5 8.5h14l-1 11H6l-1-11Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></>,
-    heart: <path d="m20.8 8.8-8.8 9-8.8-9A5.2 5.2 0 0 1 12 5a5.2 5.2 0 0 1 8.8 3.8Z" />,
-    search: <><circle cx="10.8" cy="10.8" r="6.4" /><path d="m16 16 4.2 4.2" /></>,
-    menu: <><path d="M4 7h16M4 12h16M4 17h16" /></>,
-    close: <><path d="m6 6 12 12M18 6 6 18" /></>,
-    plus: <><path d="M12 5v14M5 12h14" /></>,
-    minus: <path d="M5 12h14" />,
+    arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
+    external: <><path d="M14 5h5v5" /><path d="m19 5-8 8" /><path d="M19 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4" /></>,
     instagram: <><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="12" cy="12" r="3.5" /><path d="M17.5 6.5h.01" /></>,
-    arrowUp: <><path d="M12 19V5" /><path d="m6 11 6-6 6 6" /></>,
-    trash: <><path d="M4 7h16M10 11v5M14 11v5" /><path d="m6 7 1 13h10l1-13M9 7V4h6v3" /></>,
   }
 
   return <svg {...common}>{paths[name]}</svg>
@@ -128,298 +54,156 @@ function Icon({ name, size = 18 }) {
 function Logo() {
   return (
     <a className="brand" href="#top" aria-label="Kyullia, voltar ao topo">
-      <span className="brand-mark" aria-hidden="true">K</span>
-      <span className="brand-word">KYULLIA</span>
+      <span className="brand-logo-frame"><img className="brand-logo" src="/kyullia-logo.png" alt="Kyullia" /></span>
     </a>
   )
 }
 
 function formatPrice(value) {
+  if (typeof value !== 'number') return 'consulte o valor'
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL',
   }).format(value)
 }
 
-function ProductCard({ product, isFavorite, onFavorite, onAdd }) {
+function ProductPrice({ product, detail = false }) {
+  return (
+    <p className={detail ? 'detail-price' : 'product-price'}>
+      {formatPrice(product.price)}
+      {typeof product.originalPrice === 'number' && <del className="product-original-price">{formatPrice(product.originalPrice)}</del>}
+    </p>
+  )
+}
+
+function getProductSlug() {
+  const hash = window.location.hash.replace(/^#/, '')
+  return hash.startsWith('produto/') ? hash.replace('produto/', '') : null
+}
+
+function MarkdownContent({ source }) {
+  const blocks = source.trim().split(/\n\s*\n/).filter(Boolean)
+
+  return (
+    <div className="markdown-copy">
+      {blocks.map((block, index) => {
+        const lines = block.split('\n').map((line) => line.trim()).filter(Boolean)
+        if (lines.every((line) => line.startsWith('- '))) {
+          return <ul key={index}>{lines.map((line) => <li key={line}>{line.slice(2)}</li>)}</ul>
+        }
+        if (lines[0].startsWith('## ')) return <h3 key={index}>{lines[0].slice(3)}</h3>
+        return <p key={index}>{lines.join(' ')}</p>
+      })}
+    </div>
+  )
+}
+
+function Header() {
+  return (
+    <header className="site-header">
+      <div className="container nav-inner"><Logo /></div>
+    </header>
+  )
+}
+
+function ProductCard({ product }) {
+  const productHref = '#produto/' + product.slug
+
   return (
     <article className="product-card">
-      <div className="product-image-wrap">
-        <img src={product.image} alt={`${product.name}, ${product.category}`} loading="lazy" />
-        <span className="product-badge text-small">{product.badge}</span>
-        <button
-          className={`icon-button product-favorite ${isFavorite ? 'is-favorite' : ''}`}
-          type="button"
-          onClick={() => onFavorite(product.id)}
-          aria-label={isFavorite ? `Remover ${product.name} dos favoritos` : `Favoritar ${product.name}`}
-          aria-pressed={isFavorite}
-        >
-          <Icon name="heart" size={19} />
-        </button>
-      </div>
+      <a className="product-image-wrap" href={productHref} aria-label={'Ver detalhes de ' + product.name}>
+        <img src={product.images[0]} alt={product.name + ', ' + product.category} loading="lazy" decoding="async" />
+      </a>
       <div className="product-info">
-        <div className="product-meta">
-          <small>{product.category}</small>
-          <small>{product.code}</small>
-        </div>
-        <h4>{product.name}</h4>
-        <div className="product-price-row">
-          <p className="product-price">{formatPrice(product.price)}</p>
-          <small>{product.installment}</small>
-        </div>
-        <button className="product-add" type="button" onClick={() => onAdd(product)}>
-          <span className="text-small">Adicionar à sacola</span>
-          <Icon name="plus" size={17} />
-        </button>
+        <div className="product-meta"><small>{product.category}</small></div>
+        <h3><a href={productHref}>{product.name}</a></h3>
+        <div className="product-price-row"><ProductPrice product={product} /></div>
+        <a className="button button-accent product-card-cta" href={productHref}><span className="text-small">comprar agora</span><Icon name="arrow" size={16} /></a>
       </div>
     </article>
   )
 }
 
-function App() {
+function HomePage() {
   const [category, setCategory] = useState('Tudo')
-  const [query, setQuery] = useState('')
-  const [searchOpen, setSearchOpen] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [bagOpen, setBagOpen] = useState(false)
-  const [bag, setBag] = useState([])
-  const [favorites, setFavorites] = useState([])
-  const [toast, setToast] = useState('')
+  const hero = catalog.site.hero
+  const filteredProducts = products.filter((product) => category === 'Tudo' || product.category === category)
+  const scrollToCollection = () => document.getElementById('colecao')?.scrollIntoView({ behavior: 'smooth' })
 
-  const filteredProducts = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase('pt-BR')
-    return products.filter((product) => {
-      const matchesCategory = category === 'Tudo' || product.category === category
-      const matchesQuery = !normalizedQuery || `${product.name} ${product.category}`.toLocaleLowerCase('pt-BR').includes(normalizedQuery)
-      return matchesCategory && matchesQuery
-    })
-  }, [category, query])
+  return (
+    <main id="conteudo">
+      <section className="hero-section" aria-labelledby="hero-title" style={{ '--hero-image': `url("${hero.image}")` }}>
+        <div className="hero-image-layer" role="img" aria-label={hero.imageAlt} />
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <h1 id="hero-title">{hero.title}</h1>
+            <a className="button button-accent" href={hero.primaryCta.href}><span className="text-small">{hero.primaryCta.label}</span><Icon name="arrow" size={17} /></a>
+          </div>
+        </div>
+      </section>
 
-  const total = bag.reduce((sum, product) => sum + product.price, 0)
+      <section className="category-strip" aria-labelledby="category-title">
+        <div className="container category-strip-inner">
+          <p id="category-title" className="eyebrow">comprar por categoria</p>
+          <div className="category-links">
+            {catalog.categories.filter((item) => item !== 'Tudo').map((item) => <button key={item} className="category-link text-small" type="button" onClick={() => { setCategory(item); scrollToCollection() }}>{item}</button>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="collection-section section-space" id="colecao" aria-labelledby="collection-title">
+        <div className="container">
+          <div className="section-heading"><div><p className="eyebrow">catálogo · {products.length} peças</p><h2 id="collection-title">O catálogo.</h2></div><p className="section-intro">Uma seleção curta, feita para olhar rápido e escolher melhor.</p></div>
+          <div className="collection-controls"><div className="category-filters" aria-label="Filtrar por categoria">{catalog.categories.map((item) => <button key={item} className={['filter-chip text-small', category === item ? 'is-selected' : ''].join(' ')} type="button" onClick={() => setCategory(item)} aria-pressed={category === item}>{item}</button>)}</div><p className="results-count text-small">{filteredProducts.length} {filteredProducts.length === 1 ? 'peça' : 'peças'}</p></div>
+          {filteredProducts.length > 0 ? <div className="product-grid">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>A loja está em silêncio.</h3><p>Estamos preparando as próximas peças. Volte em breve para acompanhar a coleção.</p><button className="button button-outline" type="button" onClick={() => setCategory('Tudo')}>limpar filtros</button></div>}
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function ProductDetail({ product }) {
+  const [selectedImage, setSelectedImage] = useState(product.images[0])
+  useEffect(() => setSelectedImage(product.images[0]), [product.slug, product.images])
+  const related = products.filter((item) => item.slug !== product.slug && item.category === product.category).slice(0, 3)
+
+  return (
+    <main className="product-detail-page" id="conteudo">
+      <div className="container product-breadcrumb"><a className="text-small" href="#colecao">← voltar para o catálogo</a><span className="text-small">{product.category}</span></div>
+      <section className="container product-detail-grid" aria-labelledby="product-title">
+        <div className="product-gallery"><div className="product-detail-main-image"><img src={selectedImage} alt={product.name + ', imagem editorial'} /></div><div className="product-thumbnails" aria-label="Outras imagens do produto">{product.images.map((image, index) => <button key={image} className={['product-thumbnail', selectedImage === image ? 'is-selected' : ''].join(' ')} type="button" onClick={() => setSelectedImage(image)} aria-label={'Ver imagem ' + (index + 1) + ' de ' + product.name}><img src={image} alt="" /></button>)}</div></div>
+        <div className="product-detail-copy"><h1 id="product-title">{product.name}</h1><div className="detail-price-row"><ProductPrice product={product} detail /></div><div className="detail-divider" /><MarkdownContent source={product.description} /><a className="button button-accent buy-button" href={product.buyUrl} target="_blank" rel="noreferrer"><span>comprar agora</span><Icon name="external" size={17} /></a></div>
+      </section>
+      {related.length > 0 && <section className="related-section section-space" aria-labelledby="related-title"><div className="container"><div className="section-heading"><div><p className="eyebrow">da mesma categoria</p><h2 id="related-title">Continue olhando.</h2></div></div><div className="product-grid">{related.map((item) => <ProductCard key={item.id} product={item} />)}</div></div></section>}
+    </main>
+  )
+}
+
+function App() {
+  const [productSlug, setProductSlug] = useState(getProductSlug)
 
   useEffect(() => {
-    if (!toast) return undefined
-    const timeout = window.setTimeout(() => setToast(''), 2800)
-    return () => window.clearTimeout(timeout)
-  }, [toast])
-
-  useEffect(() => {
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setBagOpen(false)
-        setSearchOpen(false)
-        setMenuOpen(false)
-      }
+    const onHashChange = () => {
+      setProductSlug(getProductSlug())
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
-  const handleAdd = (product) => {
-    setBag((current) => [...current, product])
-    setToast(`${product.name} entrou na sua sacola.`)
-  }
+  useEffect(() => {
+    const currentProduct = products.find((product) => product.slug === productSlug)
+    document.title = currentProduct ? currentProduct.name + ' — Kyullia' : 'Kyullia — Vista o seu movimento'
+  }, [productSlug])
 
-  const handleFavorite = (id) => {
-    setFavorites((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id])
-  }
-
-  const scrollToCollection = () => {
-    document.getElementById('colecao')?.scrollIntoView({ behavior: 'smooth' })
-    setMenuOpen(false)
-  }
-
-  const submitNewsletter = (event) => {
-    event.preventDefault()
-    setToast('Cadastro feito. O próximo drop chega primeiro por aqui.')
-    event.currentTarget.reset()
-  }
+  const selectedProduct = products.find((product) => product.slug === productSlug)
 
   return (
     <div className="app-shell" id="top">
       <a className="skip-link text-small" href="#conteudo">Pular para o conteúdo</a>
-
-      <div className="utility-bar">
-        <div className="container utility-inner">
-          <span className="text-small">frete grátis acima de R$ 299</span>
-          <span className="utility-divider" aria-hidden="true" />
-          <a className="text-small" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">@lojakyullia no instagram</a>
-          <span className="utility-divider" aria-hidden="true" />
-          <span className="text-small">pix · cartão · carinho</span>
-        </div>
-      </div>
-
-      <header className="site-header">
-        <div className="container nav-inner">
-          <button className="icon-button mobile-menu-button" type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen}>
-            <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
-          </button>
-          <Logo />
-          <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Navegação principal">
-            <a className="text-small" href="#colecao" onClick={() => setMenuOpen(false)}>coleção</a>
-            <a className="text-small" href="#manifesto" onClick={() => setMenuOpen(false)}>manifesto</a>
-            <a className="text-small" href="#instagram" onClick={() => setMenuOpen(false)}>diário visual</a>
-          </nav>
-          <div className="header-actions">
-            <button className="icon-button" type="button" onClick={() => setSearchOpen((open) => !open)} aria-label="Abrir busca" aria-expanded={searchOpen}>
-              <Icon name="search" size={20} />
-            </button>
-            <a className="icon-button desktop-only" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Abrir Instagram da Kyullia">
-              <Icon name="instagram" size={20} />
-            </a>
-            <button className="bag-button" type="button" onClick={() => setBagOpen(true)} aria-label={`Abrir sacola com ${bag.length} item${bag.length === 1 ? '' : 'ns'}`}>
-              <Icon name="bag" size={20} />
-              <span className="text-small">sacola</span>
-              <span className="bag-count" aria-live="polite">{bag.length}</span>
-            </button>
-          </div>
-        </div>
-        {searchOpen && (
-          <div className="search-panel">
-            <div className="container search-inner">
-              <label className="text-small" htmlFor="product-search">buscar na kyullia</label>
-              <div className="search-input-wrap">
-                <Icon name="search" size={18} />
-                <input id="product-search" type="search" autoFocus placeholder="ex.: vestido, top, bolsa" value={query} onChange={(event) => setQuery(event.target.value)} />
-                {query && <button className="icon-button" type="button" onClick={() => setQuery('')} aria-label="Limpar busca"><Icon name="close" size={16} /></button>}
-              </div>
-            </div>
-          </div>
-        )}
-      </header>
-
-      <main id="conteudo">
-        <section className="hero-section" aria-labelledby="hero-title">
-          <div className="container hero-grid">
-            <div className="hero-copy">
-              <p className="eyebrow">KYULLIA · DROP 01 / 2026</p>
-              <h1 id="hero-title">Vista o seu movimento.</h1>
-              <p className="hero-description">Peças para quem muda de ideia, de rota e de ritmo — sem mudar de presença.</p>
-              <div className="hero-actions">
-                <button className="button button-dark" type="button" onClick={scrollToCollection}><span className="text-small">explorar o drop</span><Icon name="plus" size={17} /></button>
-                <a className="text-link text-small" href="#manifesto">ler o manifesto</a>
-              </div>
-              <div className="hero-note">
-                <span className="hero-note-mark" aria-hidden="true">✳</span>
-                <p>moda independente, feita para durar na memória.</p>
-              </div>
-            </div>
-            <div className="hero-visual" aria-label="Editorial do novo drop">
-              <div className="hero-stamp">
-                <span className="text-small">K</span>
-                <span className="text-small">KYULLIA<br />EST. 2026</span>
-              </div>
-              <figure className="hero-main-card">
-                <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1200&q=88" alt="Modelo usando uma peça escura em editorial de moda" />
-                <figcaption>presença / 01</figcaption>
-              </figure>
-              <figure className="hero-side-card">
-                <img src="https://images.unsplash.com/photo-1536243298747-ea8874136d64?auto=format&fit=crop&w=720&q=88" alt="Detalhe de tecido texturizado de uma peça de roupa" />
-                <figcaption>textura<br />em movimento</figcaption>
-              </figure>
-              <div className="hero-vertical-label text-small">feito para ser visto</div>
-            </div>
-          </div>
-          <div className="hero-marquee" aria-hidden="true">
-            <div className="marquee-track text-small">KYULLIA · VISTA O SEU MOVIMENTO · KYULLIA · VISTA O SEU MOVIMENTO · KYULLIA · VISTA O SEU MOVIMENTO ·</div>
-          </div>
-        </section>
-
-        <section className="feature-strip" aria-label="Vantagens Kyullia">
-          <div className="container feature-grid">
-            <div><span className="feature-number text-small">01</span><p>feito em pequenos drops</p></div>
-            <div><span className="feature-number text-small">02</span><p>envio para todo o brasil</p></div>
-            <div><span className="feature-number text-small">03</span><p>troca simples em até 7 dias</p></div>
-            <div><span className="feature-number text-small">04</span><p>atendimento pelo instagram</p></div>
-          </div>
-        </section>
-
-        <section className="collection-section section-space" id="colecao" aria-labelledby="collection-title">
-          <div className="container">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">seleção atual · 06 peças</p>
-                <h2 id="collection-title">O drop que resolve o look.</h2>
-              </div>
-              <p className="section-intro">Texturas precisas, volumes leves e aquela peça que faz o resto acontecer.</p>
-            </div>
-            <div className="collection-layout">
-              <aside className="filter-sidebar" aria-label="Filtrar produtos">
-                <p className="filter-title text-small">filtrar por categoria</p>
-                <div className="category-list">
-                  {categories.map((item) => (
-                    <button key={item} className={`category-button text-small ${category === item ? 'is-selected' : ''}`} type="button" onClick={() => setCategory(item)} aria-pressed={category === item}>
-                      <span>{item}</span>
-                      <span className="category-dot" aria-hidden="true" />
-                    </button>
-                  ))}
-                </div>
-                <div className="filter-note">
-                  <span className="text-small">curadoria kyullia</span>
-                  <p>“Menos excesso. Mais intenção.”</p>
-                </div>
-              </aside>
-              <div className="product-area">
-                <div className="product-toolbar">
-                  <p className="text-small">{filteredProducts.length} {filteredProducts.length === 1 ? 'resultado' : 'resultados'}</p>
-                  <button className="sort-button text-small" type="button" onClick={() => setToast('A curadoria já está em ordem de destaque.')}>ordem: destaque <span aria-hidden="true">⌄</span></button>
-                </div>
-                {filteredProducts.length > 0 ? (
-                  <div className="product-grid">
-                    {filteredProducts.map((product) => <ProductCard key={product.id} product={product} isFavorite={favorites.includes(product.id)} onFavorite={handleFavorite} onAdd={handleAdd} />)}
-                  </div>
-                ) : (
-                  <div className="empty-state"><h3>Nenhuma peça encontrada.</h3><p>Experimente uma categoria diferente ou limpe a busca.</p><button className="button button-dark" type="button" onClick={() => { setCategory('Tudo'); setQuery('') }}><span className="text-small">limpar filtros</span></button></div>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="manifesto-section section-space" id="manifesto" aria-labelledby="manifesto-title">
-          <div className="container manifesto-grid">
-            <div className="manifesto-mark" aria-hidden="true"><span>K</span><span>01</span></div>
-            <div className="manifesto-copy">
-              <p className="eyebrow">manifesto kyullia</p>
-              <h2 id="manifesto-title">Roupa é linguagem. A sua não precisa de tradução.</h2>
-              <p>Kyullia nasce para acompanhar o seu jeito de ocupar o espaço: sem fórmula pronta, sem tendência com prazo de validade. O design vem com intenção; o resto é seu.</p>
-              <a className="text-link text-small" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">acompanhar no instagram <Icon name="instagram" size={17} /></a>
-            </div>
-            <div className="manifesto-quote"><blockquote>“A gente veste a mudança antes de entender para onde ela vai.”</blockquote><cite>— nota de ateliê, kyullia</cite></div>
-          </div>
-        </section>
-
-        <section className="feed-section section-space" id="instagram" aria-labelledby="feed-title">
-          <div className="container">
-            <div className="section-heading feed-heading">
-              <div><p className="eyebrow">diário visual · @lojakyullia</p><h2 id="feed-title">Visto por aqui.</h2></div>
-              <a className="text-link text-small" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">abrir instagram <Icon name="instagram" size={17} /></a>
-            </div>
-            <div className="feed-grid">
-              {feedImages.map((image) => <a className="feed-card" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" key={image.src}><img src={image.src} alt={image.alt} loading="lazy" /><span className="feed-label text-small">{image.label}</span></a>)}
-            </div>
-          </div>
-        </section>
-
-        <section className="newsletter-section section-space" aria-labelledby="newsletter-title">
-          <div className="container newsletter-card">
-            <div><p className="eyebrow">carta kyullia</p><h2 id="newsletter-title">Receba o próximo movimento.</h2></div>
-            <form className="newsletter-form" onSubmit={submitNewsletter}><label className="text-small" htmlFor="email">seu melhor e-mail</label><div className="newsletter-input-row"><input id="email" name="email" type="email" required placeholder="voce@email.com" /><button className="button button-lime" type="submit"><span className="text-small">quero receber</span><Icon name="plus" size={17} /></button></div><small>Sem spam. Só drops, bastidores e boas referências.</small></form>
-          </div>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <div className="container footer-grid">
-          <div className="footer-brand"><Logo /><p>moda independente<br />para o seu movimento.</p></div>
-          <div className="footer-links"><div><p className="footer-heading text-small">navegar</p><a className="text-small" href="#colecao">coleção</a><a className="text-small" href="#manifesto">manifesto</a><a className="text-small" href="#instagram">instagram</a></div><div><p className="footer-heading text-small">ajuda</p><a className="text-small" href="#top">trocas e devoluções</a><a className="text-small" href="#top">envio</a><a className="text-small" href="#top">fale com a gente</a></div></div>
-          <div className="footer-social"><p className="footer-heading text-small">siga o seu ritmo</p><a className="social-link text-small" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Icon name="instagram" size={17} /> @lojakyullia</a><p className="footer-small">© 2026 Kyullia. Feito no Brasil.</p></div>
-        </div>
-        <div className="container footer-bottom"><small>site conceito · drop 01</small><a className="back-top text-small" href="#top">voltar ao topo <Icon name="arrowUp" size={16} /></a></div>
-      </footer>
-
-      {bagOpen && <div className="drawer-layer" onClick={() => setBagOpen(false)}><aside className="bag-drawer" onClick={(event) => event.stopPropagation()} aria-label="Sacola de compras"><div className="drawer-header"><div><p className="eyebrow">sua seleção</p><h2>Sacola <span className="drawer-count">{bag.length}</span></h2></div><button className="icon-button" type="button" onClick={() => setBagOpen(false)} aria-label="Fechar sacola"><Icon name="close" size={21} /></button></div>{bag.length > 0 ? <><div className="bag-items">{bag.map((product, index) => <div className="bag-item" key={`${product.id}-${index}`}><img src={product.image} alt="" /><div><p>{product.name}</p><small>{formatPrice(product.price)}</small><button className="remove-item text-small" type="button" onClick={() => setBag((current) => current.filter((_, itemIndex) => itemIndex !== index))}><Icon name="trash" size={14} /> remover</button></div></div>)}</div><div className="drawer-total"><div><span className="text-small">subtotal</span><strong>{formatPrice(total)}</strong></div><button className="button button-dark" type="button" onClick={() => setToast('Checkout demonstrativo: conecte seu meio de pagamento para publicar.')}>finalizar pedido</button><small>frete calculado no checkout</small></div></> : <div className="bag-empty"><span className="bag-empty-mark"><Icon name="bag" size={28} /></span><h3>Sua sacola está leve.</h3><p>Escolha uma peça para começar o seu próximo look.</p><button className="button button-dark" type="button" onClick={() => { setBagOpen(false); scrollToCollection() }}><span className="text-small">ver coleção</span></button></div>}</aside></div>}
-      {toast && <div className="toast" role="status"><span className="toast-mark">✳</span><span className="text-small">{toast}</span></div>}
+      <Header />
+      {selectedProduct ? <ProductDetail product={selectedProduct} /> : <HomePage />}
+      <footer className="site-footer"><div className="container footer-grid"><div className="footer-brand"><Logo /><p>moda alternativa<br />para o seu movimento.</p></div><div className="footer-links"><div><p className="footer-heading text-small">navegar</p><a className="text-small" href="#colecao">catálogo</a><a className="text-small" href={catalog.site.instagram} target="_blank" rel="noreferrer">canal de compra</a></div></div><div className="footer-social"><p className="footer-heading text-small">siga</p><a className="social-link text-small" href={catalog.site.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={17} /> @lojakyullia</a></div></div><div className="container footer-bottom"><small>© 2026 Kyullia.</small><a className="back-top text-small" href="#top">voltar ao topo <Icon name="arrow" size={16} /></a></div></footer>
     </div>
   )
 }

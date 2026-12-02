@@ -1,0 +1,105 @@
+{
+  "site": {
+    "name": "Kyullia",
+    "tagline": "moda alternativa para o seu movimento",
+    "instagram": "https://www.instagram.com/lojakyullia/",
+    "hero": {
+      "title": "Kyullia.",
+      "primaryCta": { "label": "ver peças", "href": "#colecao" },
+      "image": "/kyullia-hero-bracelets.png",
+      "imageAlt": "Pulseiras góticas Kyullia em fotografia cinematográfica"
+    }
+  },
+  "categories": ["Tudo", "Brincos", "Correntes", "Luvas"],
+  "products": [
+    {
+      "id": "ky-001",
+      "slug": "brinco-pentagrama-gotico",
+      "name": "Brinco Alternativo Pentagrama Gótico Aço Inox Antialérgico",
+      "category": "Brincos",
+      "price": 36,
+      "images": [
+        "/products/brinco-pentagrama/00-produto.png"
+      ],
+      "buyUrl": "https://www.mercadolivre.com.br/loja/stepsync-haven-sh-stepsync?item_id=MLB5232761136&category_id=MLB3937&official_store_id=173762&client=recoview-selleritems&recos_listing=true",
+      "details": {
+        "marca": "StepSync",
+        "modelo": "Brinco Feminino Pentagrama Prateado Gancho de Aço Inox Resistente Bruxa Punk Rock Alternativo",
+        "material": "Gancho: aço inox; pingente: Zamac",
+        "cor": "F605-PRATEADO",
+        "tipoDePedra": "Sem pedra",
+        "tipoDeAro": "Redondo",
+        "formatoDeVenda": "Unidade",
+        "dimensoes": "5 cm x 2 mm",
+        "diametro": "4,5 cm",
+        "estilos": ["Alternativo", "Estiloso", "Gótico", "Leve", "Punk", "Rock", "Bruxa"],
+        "comPedra": false,
+        "tiposDePedras": "Com pingente",
+        "quantidadeDePecas": 2
+      },
+      "source": {
+        "marketplace": "Mercado Livre",
+        "seller": "STEPSYNC HAVEN SH STEPSYNC",
+        "referenceImage": "https://http2.mlstatic.com/D_Q_NP_974787-MLB82918093639_032025-R-brinco-alternativo-pentagrama-gotico-aco-inox-antialergico.webp"
+      }
+    },
+    {
+      "id": "ky-002",
+      "slug": "colar-cruz-ankh",
+      "name": "Colar Cruz Ankh Prateado Corrente",
+      "category": "Correntes",
+      "price": 67,
+      "images": [
+        "/products/colar-ankh/00-produto.png"
+      ],
+      "buyUrl": "https://www.instagram.com/lojakyullia/",
+      "details": {
+        "quantidadeDePingentes": 1,
+        "tipoDePedra": "Sem pedras",
+        "altura": "4,5 cm",
+        "comprimento": "60 cm",
+        "cor": "Prateado brilhante",
+        "corrente": "Elo médio",
+        "pingente": "Cruz Ankh",
+        "dimensoesDoPingente": "4,5 cm x 2,6 cm",
+        "fechamento": "Fecho tipo lagosta",
+        "estilos": ["Aesthetic", "Alternativo", "Chain", "Darkwear", "Delicado", "Choker", "E-girl", "Feminino", "Gargantilha", "Grunge", "Gótico", "Metal", "Necklace", "Urbano dark", "Vintage", "Elegante", "Brilhante", "Gothic", "Sofisticado", "Cruz", "Crucifixo", "Maçonaria", "Ansata", "Sagrado", "Místico", "Bruxa", "Wicc"]
+      }
+    },
+    {
+      "id": "ky-003",
+      "slug": "corrente-tripla-pentagrama",
+      "name": "Corrente Urbana Tripla com Pingente de Pentagrama",
+      "category": "Correntes",
+      "price": 35,
+      "images": [
+        "/products/corrente-pentagrama/00-produto.png"
+      ],
+      "buyUrl": "https://www.mercadolivre.com.br/corrente-urbana-tripla-com-pingente-de-pentagrama/up/MLBU3770414306?pdp_filters=seller_id%3A1121711097#polycard_client=recommendations_vip-seller_items-above&reco_backend=ranker-retsys-same-seller&reco_model=fallback_same-seller&reco_client=vip-seller_items-above&reco_item_pos=1&reco_backend_type=low_level&reco_id=73045471-9f5b-4b1b-adfc-5f181de88902&wid=MLB4454163861&sid=recos",
+      "details": {
+        "camadas": 3,
+        "pingente": "Pentagrama",
+        "preco": "R$ 35,00",
+        "estilo": ["Urbano", "Alternativo", "Rock", "Gótico"]
+      }
+    },
+    {
+      "id": "ky-004",
+      "slug": "luvas-arrastao",
+      "name": "Par de Luva Arrastão Longa Preta Rock Gótica Cosplay",
+      "category": "Luvas",
+      "price": 22,
+      "images": [
+        "/products/luvas-arrastao/00-produto.png"
+      ],
+      "buyUrl": "https://www.mercadolivre.com.br/par-de-luva-arrastao-longa-preta-rock-gotica-cosplay/p/MLB56095124#polycard_client=recommendations_vpp-pdp-v2p-pom&reco_backend=ranker_retrieval_system_vpp_v2p&reco_model=fallback_organicos_deduplication&reco_client=vpp-pdp-v2p-pom&reco_item_pos=0&reco_backend_type=low_level&reco_id=72f339f4-de75-43e2-ba1b-3f356918845e&wid=MLB5697780138&sid=recos",
+      "details": {
+        "quantidade": "1 par",
+        "tamanho": "Único",
+        "comprimento": "25 cm",
+        "material": "Elastano",
+        "estilos": ["Rock", "Gótica", "Cosplay", "Alternativa"]
+      }
+    }
+  ]
+}
