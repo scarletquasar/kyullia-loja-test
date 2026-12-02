@@ -126,7 +126,8 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .product-info h3 a:hover { color: var(--accent-primary-hover); }
 .product-price-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 13px; }
 .product-price, .detail-price { color: var(--text-primary); font-size: var(--font-size-large); font-weight: 700; font-variant-numeric: tabular-nums; }
-.marketplace-button { display: inline-grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border: 2px solid #f5c400; border-radius: 50%; color: #17120a; background: #ffe100; font-size: .68rem; font-weight: 900; letter-spacing: -.04em; transition: transform .2s ease, filter .2s ease; }
+.marketplace-button { display: inline-grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; overflow: hidden; border: 2px solid #f5c400; border-radius: 50%; background: #fff; transition: transform .2s ease, filter .2s ease; }
+.marketplace-button img { width: 100%; height: 100%; object-fit: cover; }
 .marketplace-button:hover { transform: translateY(-2px) rotate(-5deg); filter: brightness(1.12); }
 .empty-state { display: grid; place-items: center; gap: 15px; min-height: 300px; padding: 45px; border: 1px dashed var(--border-strong); text-align: center; }
 .empty-state-mark { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid var(--accent-primary); border-radius: 50%; color: var(--accent-primary-hover); font-family: var(--font-family-serif); font-size: 1.7rem; }
@@ -240,7 +241,7 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 12px; }
   .product-info h3 { font-size: 1rem; }
   .product-price { font-size: 1.05rem; }
-  .marketplace-button { width: 34px; height: 34px; flex-basis: 34px; }
+  .marketplace-button { width: 36px; height: 36px; flex-basis: 36px; }
   .product-breadcrumb { align-items: flex-start; flex-direction: column; gap: 8px; }
   .product-simple-grid { padding-top: 28px; }
   .product-detail-copy h1 { font-size: clamp(3.1rem, 16vw, 5rem); }

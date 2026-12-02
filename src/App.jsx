@@ -102,7 +102,7 @@ function SidePanel({ open, onClose }) {
 }
 
 function MarketplaceButton({ product }) {
-  return <a className="marketplace-button" href={product.buyUrl} target="_blank" rel="noreferrer" aria-label={`Abrir ${product.name} no Mercado Livre`}><span aria-hidden="true">ML</span></a>
+  return <a className="marketplace-button" href={product.buyUrl} target="_blank" rel="noreferrer" aria-label={`Abrir ${product.name} no Mercado Livre`}><img src={assetUrl('/mercado-livre-logo.png')} alt="" /></a>
 }
 
 function ProductCard({ product }) {
