@@ -17,7 +17,7 @@
       "slug": "brinco-pentagrama-gotico",
       "name": "Brinco Gótico Alternativo Pentagrama Invertido",
       "category": "Brincos",
-      "price": 36,
+      "price": 40,
       "images": [
         "/products/brinco-pentagrama/01-pentagrama-invertido.webp"
       ],
@@ -48,7 +48,7 @@
       "slug": "colar-cruz-ankh",
       "name": "Colar Corrente Prateada Cruz Ansata Egípcia Ankh",
       "category": "Correntes",
-      "price": 67,
+      "price": 45,
       "images": [
         "/products/colar-ankh/01-fundo-vermelho.jpg",
         "/products/colar-ankh/02-fundo-preto.jpg",
@@ -76,7 +76,7 @@
       "slug": "corrente-tripla-pentagrama",
       "name": "Corrente Tripla Gótica Alternativa Pentagrama",
       "category": "Correntes",
-      "price": 35,
+      "price": 52,
       "images": [
         "/products/corrente-pentagrama/01-corrente-tripla-pentagrama.png"
       ],
@@ -93,7 +93,7 @@
       "slug": "luvas-arrastao",
       "name": "Par de Luvas Longas Arrastão",
       "category": "Luvas",
-      "price": 22,
+      "price": 35,
       "images": [
         "/products/luvas-arrastao/01-luvas-arrastao.jpg",
         "/products/luvas-arrastao/02-luvas-arrastao.webp"
@@ -109,3 +109,4 @@
     }
   ]
 }
+
