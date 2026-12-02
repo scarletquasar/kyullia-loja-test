@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import catalog from './content/catalog.json'
 import vestidoNara from './content/descriptions/vestido-nara.md?raw'
 import blazerLume from './content/descriptions/blazer-lume.md?raw'
@@ -12,205 +12,151 @@ import correntePentagrama from './content/descriptions/corrente-tripla-pentagram
 import luvasArrastao from './content/descriptions/luvas-arrastao.md?raw'
 
 const descriptions = {
-  'vestido-nara': vestidoNara,
-  'blazer-lume': blazerLume,
-  'top-iris': topIris,
-  'saia-ponto': saiaPonto,
-  'bolsa-rastro': bolsaRastro,
-  'camisa-fluxo': camisaFluxo,
-  'brinco-pentagrama-gotico': brincoPentagrama,
-  'colar-cruz-ankh': colarAnkh,
-  'corrente-tripla-pentagrama': correntePentagrama,
-  'luvas-arrastao': luvasArrastao,
+  'vestido-nara': vestidoNara, 'blazer-lume': blazerLume, 'top-iris': topIris,
+  'saia-ponto': saiaPonto, 'bolsa-rastro': bolsaRastro, 'camisa-fluxo': camisaFluxo,
+  'brinco-pentagrama-gotico': brincoPentagrama, 'colar-cruz-ankh': colarAnkh,
+  'corrente-tripla-pentagrama': correntePentagrama, 'luvas-arrastao': luvasArrastao,
 }
+
+const products = catalog.products.map((product) => ({
+  ...product,
+  images: product.images.map((path) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`),
+  description: descriptions[product.slug] || '',
+}))
+
+const accessoryFilters = [
+  { label: 'brincos', value: 'Brincos' },
+  { label: 'colares', value: 'Correntes' },
+  { label: 'pulseiras', value: 'Pulseiras' },
+  { label: 'anéis', value: 'Anéis' },
+  { label: 'cintos', value: 'Cintos' },
+]
 
 function assetUrl(path) {
   return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
 }
 
-const products = catalog.products.map((product) => ({
-  ...product,
-  images: product.images.map(assetUrl),
-  description: descriptions[product.slug] || '',
-}))
-
 function Icon({ name, size = 18 }) {
-  const common = {
-    width: size,
-    height: size,
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: '1.8',
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-    'aria-hidden': true,
-  }
-
+  const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.7', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
   const paths = {
     arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
+    cart: <><path d="M4 5h2l1.7 9.2a2 2 0 0 0 2 1.6h6.8a2 2 0 0 0 1.9-1.4L20 8H7" /><circle cx="10" cy="20" r="1" /><circle cx="17" cy="20" r="1" /></>,
+    chevron: <path d="m6 9 6 6 6-6" />,
+    close: <><path d="m6 6 12 12" /><path d="m18 6-12 12" /></>,
     external: <><path d="M14 5h5v5" /><path d="m19 5-8 8" /><path d="M19 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4" /></>,
     instagram: <><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="12" cy="12" r="3.5" /><path d="M17.5 6.5h.01" /></>,
+    menu: <><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></>,
+    minus: <path d="M6 12h12" />,
+    plus: <><path d="M6 12h12" /><path d="M12 6v12" /></>,
+    search: <><circle cx="10.8" cy="10.8" r="6.2" /><path d="m16 16 4.5 4.5" /></>,
+    trash: <><path d="M4 7h16" /><path d="M10 11v5" /><path d="M14 11v5" /><path d="m6 7 1 13h10l1-13" /><path d="M9 7V4h6v3" /></>,
   }
-
   return <svg {...common}>{paths[name]}</svg>
 }
 
 function Logo() {
-  return (
-    <a className="brand" href="#top" aria-label="Kyullia, voltar ao topo">
-      <span className="brand-logo-frame"><img className="brand-logo" src={assetUrl('/kyullia-logo.png')} alt="Kyullia" /></span>
-    </a>
-  )
+  return <a className="brand" href="#top" aria-label="Kyullia, início"><span className="brand-logo-frame"><img className="brand-logo" src={assetUrl('/kyullia-logo.png')} alt="Kyullia" /></span></a>
 }
 
 function formatPrice(value) {
   if (typeof value !== 'number') return 'consulte o valor'
-  return new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  }).format(value)
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
 }
 
 function ProductPrice({ product, detail = false }) {
-  return (
-    <p className={detail ? 'detail-price' : 'product-price'}>
-      {formatPrice(product.price)}
-      {typeof product.originalPrice === 'number' && <del className="product-original-price">{formatPrice(product.originalPrice)}</del>}
-    </p>
-  )
+  return <p className={detail ? 'detail-price' : 'product-price'}>{formatPrice(product.price)}</p>
 }
 
-function getProductSlug() {
+function getRoute() {
   const hash = window.location.hash.replace(/^#/, '')
-  return hash.startsWith('produto/') ? hash.replace('produto/', '') : null
+  if (hash === 'sobre') return { type: 'about' }
+  if (hash.startsWith('produto/')) return { type: 'product', slug: hash.replace('produto/', '') }
+  return { type: 'home' }
 }
 
-function MarkdownContent({ source }) {
-  const blocks = source.trim().split(/\n\s*\n/).filter(Boolean)
+function leadDescription(source) {
+  const paragraph = source.split(/\n\s*\n/).find((block) => !block.trim().startsWith('#')) || ''
+  return paragraph.replace(/\n/g, ' ').trim()
+}
 
-  return (
-    <div className="markdown-copy">
-      {blocks.map((block, index) => {
-        const lines = block.split('\n').map((line) => line.trim()).filter(Boolean)
-        if (lines.every((line) => line.startsWith('- '))) {
-          return <ul key={index}>{lines.map((line) => <li key={line}>{line.slice(2)}</li>)}</ul>
-        }
-        if (lines[0].startsWith('## ')) return <h3 key={index}>{lines[0].slice(3)}</h3>
-        return <p key={index}>{lines.join(' ')}</p>
-      })}
+function Header({ cartCount, onOpenCart, onToggleSidebar, searchOpen, searchQuery, onSearchChange, onToggleSearch, onSelectCategory, activeCategory }) {
+  const [accessoriesOpen, setAccessoriesOpen] = useState(false)
+  return <header className="site-header">
+    <div className="container header-top">
+      <Logo />
+      <div className="header-search-area">{searchOpen ? <label className="header-search is-open"><Icon name="search" size={18} /><input autoFocus value={searchQuery} onChange={(event) => onSearchChange(event.target.value)} placeholder="pesquisar peças" aria-label="Pesquisar peças" /><button className="search-clear" type="button" onClick={onToggleSearch} aria-label="Fechar pesquisa"><Icon name="close" size={16} /></button></label> : <button className="header-search-trigger" type="button" onClick={onToggleSearch}><Icon name="search" size={18} /><span>pesquisar</span></button>}</div>
+      <div className="header-actions"><button className="icon-button sidebar-toggle" type="button" onClick={onToggleSidebar} aria-label="Abrir menu lateral"><Icon name="menu" size={21} /></button><button className="cart-trigger" type="button" onClick={onOpenCart} aria-label={`Abrir carrinho, ${cartCount} itens`}><Icon name="cart" size={21} /><span className="cart-count">{cartCount}</span></button></div>
     </div>
-  )
+    <nav className="hub-nav" aria-label="Navegação principal"><div className="container hub-nav-inner">
+      <button className={activeCategory === 'Tudo' ? 'hub-link is-active' : 'hub-link'} type="button" onClick={() => onSelectCategory('Tudo')}>início</button>
+      <div className="hub-dropdown"><button className="hub-link hub-dropdown-trigger" type="button" onClick={() => setAccessoriesOpen((open) => !open)} aria-expanded={accessoriesOpen}>acessórios <Icon name="chevron" size={14} /></button>{accessoriesOpen && <div className="hub-dropdown-menu">{accessoryFilters.map((item) => <button key={item.label} type="button" onClick={() => { setAccessoriesOpen(false); onSelectCategory(item.value) }}>{item.label}</button>)}</div>}</div>
+      <button className={activeCategory === 'Decorações' ? 'hub-link is-active' : 'hub-link'} type="button" onClick={() => onSelectCategory('Decorações')}>decorações</button>
+      <button className={activeCategory === 'Maquiagens' ? 'hub-link is-active' : 'hub-link'} type="button" onClick={() => onSelectCategory('Maquiagens')}>maquiagens</button>
+      <button className={activeCategory === 'Utilidades' ? 'hub-link is-active' : 'hub-link'} type="button" onClick={() => onSelectCategory('Utilidades')}>utilidades</button>
+    </div></nav>
+  </header>
 }
 
-function Header() {
-  return (
-    <header className="site-header">
-      <div className="container nav-inner"><Logo /></div>
-    </header>
-  )
+function SidePanel({ open, onClose }) {
+  return <><button className={open ? 'side-panel-backdrop is-open' : 'side-panel-backdrop'} type="button" onClick={onClose} aria-label="Fechar menu lateral" /><aside className={open ? 'side-panel is-open' : 'side-panel'} aria-label="Menu lateral"><div className="side-panel-top"><p className="eyebrow">navegar</p><button className="icon-button" type="button" onClick={onClose} aria-label="Fechar menu"><Icon name="close" /></button></div><a href="#sobre" onClick={onClose}>o que é a kyullia?</a></aside></>
+}
+
+function MarketplaceButton({ product }) {
+  return <a className="marketplace-button" href={product.buyUrl} target="_blank" rel="noreferrer" aria-label={`Abrir ${product.name} no Mercado Livre`}><span aria-hidden="true">ML</span></a>
 }
 
 function ProductCard({ product }) {
   const productHref = '#produto/' + product.slug
-
-  return (
-    <article className="product-card">
-      <a className="product-image-wrap" href={productHref} aria-label={'Ver detalhes de ' + product.name}>
-        <img src={product.images[0]} alt={product.name + ', ' + product.category} loading="lazy" decoding="async" />
-      </a>
-      <div className="product-info">
-        <div className="product-meta"><small>{product.category}</small></div>
-        <h3><a href={productHref}>{product.name}</a></h3>
-        <div className="product-price-row"><ProductPrice product={product} /></div>
-        <a className="button button-accent product-card-cta" href={productHref}><span className="text-small">comprar agora</span><Icon name="arrow" size={16} /></a>
-      </div>
-    </article>
-  )
+  return <article className="product-card"><a className="product-image-wrap" href={productHref} aria-label={'Ver detalhes de ' + product.name}><img src={product.images[0]} alt={product.name + ', ' + product.category} loading="lazy" decoding="async" /></a><div className="product-info"><small className="product-category">{product.category}</small><h3><a href={productHref}>{product.name}</a></h3><div className="product-price-line"><ProductPrice product={product} /><MarketplaceButton product={product} /></div></div></article>
 }
 
-function HomePage() {
-  const [category, setCategory] = useState('Tudo')
+function HomePage({ category, query, onSelectCategory }) {
   const hero = catalog.site.hero
-  const filteredProducts = products.filter((product) => category === 'Tudo' || product.category === category)
-  const scrollToCollection = () => document.getElementById('colecao')?.scrollIntoView({ behavior: 'smooth' })
-
-  return (
-    <main id="conteudo">
-      <section className="hero-section" aria-labelledby="hero-title" style={{ '--hero-image': `url("${assetUrl(hero.image)}")` }}>
-        <div className="hero-image-layer" role="img" aria-label={hero.imageAlt} />
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <h1 id="hero-title">{hero.title}</h1>
-            <a className="button button-accent" href={hero.primaryCta.href}><span className="text-small">{hero.primaryCta.label}</span><Icon name="arrow" size={17} /></a>
-          </div>
-        </div>
-      </section>
-
-      <section className="category-strip" aria-labelledby="category-title">
-        <div className="container category-strip-inner">
-          <p id="category-title" className="eyebrow">comprar por categoria</p>
-          <div className="category-links">
-            {catalog.categories.filter((item) => item !== 'Tudo').map((item) => <button key={item} className="category-link text-small" type="button" onClick={() => { setCategory(item); scrollToCollection() }}>{item}</button>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="collection-section section-space" id="colecao" aria-labelledby="collection-title">
-        <div className="container">
-          <div className="section-heading"><div><p className="eyebrow">catálogo · {products.length} peças</p><h2 id="collection-title">O catálogo.</h2></div><p className="section-intro">Uma seleção curta, feita para olhar rápido e escolher melhor.</p></div>
-          <div className="collection-controls"><div className="category-filters" aria-label="Filtrar por categoria">{catalog.categories.map((item) => <button key={item} className={['filter-chip text-small', category === item ? 'is-selected' : ''].join(' ')} type="button" onClick={() => setCategory(item)} aria-pressed={category === item}>{item}</button>)}</div><p className="results-count text-small">{filteredProducts.length} {filteredProducts.length === 1 ? 'peça' : 'peças'}</p></div>
-          {filteredProducts.length > 0 ? <div className="product-grid">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>A loja está em silêncio.</h3><p>Estamos preparando as próximas peças. Volte em breve para acompanhar a coleção.</p><button className="button button-outline" type="button" onClick={() => setCategory('Tudo')}>limpar filtros</button></div>}
-        </div>
-      </section>
-    </main>
-  )
+  const normalizedQuery = query.trim().toLowerCase()
+  const filteredProducts = products.filter((product) => (category === 'Tudo' || product.category === category) && (!normalizedQuery || `${product.name} ${product.category}`.toLowerCase().includes(normalizedQuery)))
+  return <main id="conteudo">
+    <section className="hero-section" aria-labelledby="hero-title" style={{ '--hero-image': `url("${assetUrl(hero.image)}")` }}><div className="hero-image-layer" role="img" aria-label={hero.imageAlt} /><div className="container hero-grid"><div className="hero-copy"><p className="eyebrow">moda alternativa · kyullia</p><h1 id="hero-title">{hero.title}</h1><button className="button button-accent" type="button" onClick={() => onSelectCategory('Tudo')}>ver peças <Icon name="arrow" size={17} /></button></div></div></section>
+    <section className="category-strip" aria-labelledby="category-title"><div className="container category-strip-inner"><p id="category-title" className="eyebrow">explorar</p><div className="category-links"><button className="category-link" type="button" onClick={() => onSelectCategory('Tudo')}>todas as peças</button>{accessoryFilters.slice(0, 2).map((item) => <button key={item.label} className="category-link" type="button" onClick={() => onSelectCategory(item.value)}>{item.label}</button>)}</div></div></section>
+    <section className="collection-section section-space" id="colecao" aria-labelledby="collection-title"><div className="container"><div className="section-heading"><div><p className="eyebrow">catálogo · {products.length} peças</p><h2 id="collection-title">O catálogo.</h2></div><p className="section-intro">Uma seleção curta, feita para olhar rápido e escolher melhor.</p></div><div className="collection-controls"><div className="category-filters" aria-label="Filtrar por categoria">{['Tudo', 'Brincos', 'Correntes', 'Luvas'].map((item) => <button key={item} className={category === item ? 'filter-chip is-selected' : 'filter-chip'} type="button" onClick={() => onSelectCategory(item)} aria-pressed={category === item}>{item === 'Correntes' ? 'Colares' : item}</button>)}</div><p className="results-count text-small">{filteredProducts.length} {filteredProducts.length === 1 ? 'peça' : 'peças'}</p></div>{filteredProducts.length > 0 ? <div className="product-grid">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>Nada por aqui ainda.</h3><p>Essa categoria entra em breve. Volte para o início e continue olhando a coleção atual.</p><button className="button button-outline" type="button" onClick={() => onSelectCategory('Tudo')}>voltar ao início</button></div>}</div></section>
+  </main>
 }
 
-function ProductDetail({ product }) {
+function ProductDetail({ product, onAddToCart }) {
   const [selectedImage, setSelectedImage] = useState(product.images[0])
   useEffect(() => setSelectedImage(product.images[0]), [product.slug, product.images])
-  const related = products.filter((item) => item.slug !== product.slug && item.category === product.category).slice(0, 3)
+  return <main className="product-detail-page" id="conteudo"><div className="container product-breadcrumb"><a className="text-small" href="#colecao">← voltar para o catálogo</a><span className="text-small">{product.category}</span></div><section className="container product-simple-grid" aria-labelledby="product-title"><div className="product-gallery"><div className="product-detail-main-image"><img src={selectedImage} alt={product.name + ', imagem do produto'} /></div>{product.images.length > 1 && <div className="product-thumbnails" aria-label="Galeria do produto">{product.images.map((image, index) => <button key={image} className={selectedImage === image ? 'product-thumbnail is-selected' : 'product-thumbnail'} type="button" onClick={() => setSelectedImage(image)} aria-label={`Ver imagem ${index + 1} de ${product.name}`}><img src={image} alt="" /></button>)}</div>}</div><div className="product-detail-copy"><p className="eyebrow">{product.category}</p><h1 id="product-title">{product.name}</h1><ProductPrice product={product} detail /><p className="product-lead">{leadDescription(product.description)}</p><div className="detail-actions"><button className="button button-accent" type="button" onClick={() => onAddToCart(product)}>adicionar ao carrinho</button><a className="button button-outline" href={product.buyUrl} target="_blank" rel="noreferrer">Mercado Livre <Icon name="external" size={16} /></a></div><p className="purchase-note">Compra externa disponível pelo anúncio do Mercado Livre.</p></div></section></main>
+}
 
-  return (
-    <main className="product-detail-page" id="conteudo">
-      <div className="container product-breadcrumb"><a className="text-small" href="#colecao">← voltar para o catálogo</a><span className="text-small">{product.category}</span></div>
-      <section className="container product-detail-grid" aria-labelledby="product-title">
-        <div className="product-gallery"><div className="product-detail-main-image"><img src={selectedImage} alt={product.name + ', imagem editorial'} /></div><div className="product-thumbnails" aria-label="Outras imagens do produto">{product.images.map((image, index) => <button key={image} className={['product-thumbnail', selectedImage === image ? 'is-selected' : ''].join(' ')} type="button" onClick={() => setSelectedImage(image)} aria-label={'Ver imagem ' + (index + 1) + ' de ' + product.name}><img src={image} alt="" /></button>)}</div></div>
-        <div className="product-detail-copy"><h1 id="product-title">{product.name}</h1><div className="detail-price-row"><ProductPrice product={product} detail /></div><div className="detail-divider" /><MarkdownContent source={product.description} /><a className="button button-accent buy-button" href={product.buyUrl} target="_blank" rel="noreferrer"><span>comprar agora</span><Icon name="external" size={17} /></a></div>
-      </section>
-      {related.length > 0 && <section className="related-section section-space" aria-labelledby="related-title"><div className="container"><div className="section-heading"><div><p className="eyebrow">da mesma categoria</p><h2 id="related-title">Continue olhando.</h2></div></div><div className="product-grid">{related.map((item) => <ProductCard key={item.id} product={item} />)}</div></div></section>}
-    </main>
-  )
+function AboutPage() {
+  return <main className="content-page" id="conteudo"><div className="container narrow-content"><p className="eyebrow">kyullia</p><h1>O que é a Kyullia?</h1><p>A Kyullia é um espaço para quem encontra beleza no lado alternativo do movimento, da imagem e da expressão.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate, neque sed fermentum porttitor, justo lectus volutpat lectus, vitae facilisis erat eros non libero. Integer finibus, velit at porta convallis, nisl lacus fermentum nibh, vitae luctus lorem justo a massa.</p><a className="text-link" href="#top">voltar para o início <Icon name="arrow" size={16} /></a></div></main>
+}
+
+function CartDrawer({ open, cart, onClose, onChangeQuantity, onRemove, onClear }) {
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  return <><button className={open ? 'cart-backdrop is-open' : 'cart-backdrop'} type="button" onClick={onClose} aria-label="Fechar carrinho" /><aside className={open ? 'cart-drawer is-open' : 'cart-drawer'} aria-label="Carrinho"><div className="cart-drawer-top"><div><p className="eyebrow">sua seleção</p><h2>carrinho</h2></div><button className="icon-button" type="button" onClick={onClose} aria-label="Fechar carrinho"><Icon name="close" /></button></div>{cart.length === 0 ? <div className="cart-empty"><span className="empty-state-mark">K</span><p>Seu carrinho está vazio.</p><a className="button button-outline" href="#colecao" onClick={onClose}>ver peças</a></div> : <><div className="cart-items">{cart.map((item) => <div className="cart-item" key={item.id}><img src={item.images[0]} alt="" /><div className="cart-item-copy"><h3>{item.name}</h3><p>{formatPrice(item.price)}</p><div className="quantity-control"><button type="button" onClick={() => onChangeQuantity(item.id, -1)} aria-label="Diminuir quantidade"><Icon name="minus" size={14} /></button><span>{item.quantity}</span><button type="button" onClick={() => onChangeQuantity(item.id, 1)} aria-label="Aumentar quantidade"><Icon name="plus" size={14} /></button></div></div><button className="cart-remove" type="button" onClick={() => onRemove(item.id)} aria-label={`Remover ${item.name}`}><Icon name="trash" size={16} /></button></div>)}</div><div className="cart-summary"><div><span>total</span><strong>{formatPrice(total)}</strong></div><p>Finalize a compra pelo anúncio correspondente no Mercado Livre.</p><button className="button button-accent" type="button" onClick={onClear}>limpar carrinho</button></div></>}</aside></>
 }
 
 function App() {
-  const [productSlug, setProductSlug] = useState(getProductSlug)
-
-  useEffect(() => {
-    const onHashChange = () => {
-      setProductSlug(getProductSlug())
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
-    window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
-  }, [])
-
-  useEffect(() => {
-    const currentProduct = products.find((product) => product.slug === productSlug)
-    document.title = currentProduct ? currentProduct.name + ' — Kyullia' : 'Kyullia — Vista o seu movimento'
-  }, [productSlug])
-
-  const selectedProduct = products.find((product) => product.slug === productSlug)
-
-  return (
-    <div className="app-shell" id="top">
-      <a className="skip-link text-small" href="#conteudo">Pular para o conteúdo</a>
-      <Header />
-      {selectedProduct ? <ProductDetail product={selectedProduct} /> : <HomePage />}
-      <footer className="site-footer"><div className="container footer-grid"><div className="footer-brand"><Logo /><p>moda alternativa<br />para o seu movimento.</p></div><div className="footer-links"><div><p className="footer-heading text-small">navegar</p><a className="text-small" href="#colecao">catálogo</a><a className="text-small" href={catalog.site.instagram} target="_blank" rel="noreferrer">canal de compra</a></div></div><div className="footer-social"><p className="footer-heading text-small">siga</p><a className="social-link text-small" href={catalog.site.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={17} /> @lojakyullia</a></div></div><div className="container footer-bottom"><small>© 2026 Kyullia.</small><a className="back-top text-small" href="#top">voltar ao topo <Icon name="arrow" size={16} /></a></div></footer>
-    </div>
-  )
+  const [route, setRoute] = useState(getRoute)
+  const [category, setCategory] = useState('Tudo')
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [sidePanelOpen, setSidePanelOpen] = useState(false)
+  const [cartOpen, setCartOpen] = useState(false)
+  const [cart, setCart] = useState(() => { try { return JSON.parse(localStorage.getItem('kyullia-cart') || '[]') } catch { return [] } })
+  const [toast, setToast] = useState('')
+  useEffect(() => { const onHashChange = () => { setRoute(getRoute()); window.scrollTo({ top: 0, behavior: 'smooth' }) }; window.addEventListener('hashchange', onHashChange); return () => window.removeEventListener('hashchange', onHashChange) }, [])
+  useEffect(() => { localStorage.setItem('kyullia-cart', JSON.stringify(cart)) }, [cart])
+  useEffect(() => { const current = products.find((product) => product.slug === route.slug); document.title = route.type === 'about' ? 'O que é a Kyullia? — Kyullia' : current ? `${current.name} — Kyullia` : 'Kyullia — Vista o seu movimento' }, [route])
+  useEffect(() => { if (!toast) return undefined; const timer = window.setTimeout(() => setToast(''), 2600); return () => window.clearTimeout(timer) }, [toast])
+  const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart])
+  const selectedProduct = products.find((product) => product.slug === route.slug)
+  function selectCategory(nextCategory) { setCategory(nextCategory); if (route.type !== 'home') window.location.hash = 'colecao'; window.setTimeout(() => document.getElementById('colecao')?.scrollIntoView({ behavior: 'smooth' }), 0) }
+  function addToCart(product) { setCart((current) => { const existing = current.find((item) => item.id === product.id); return existing ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item) : [...current, { id: product.id, name: product.name, price: product.price, images: product.images, quantity: 1 }] }); setToast(`${product.name} foi adicionado ao carrinho.`) }
+  function changeQuantity(id, delta) { setCart((current) => current.map((item) => item.id === id ? { ...item, quantity: Math.max(1, item.quantity + delta) } : item)) }
+  function removeFromCart(id) { setCart((current) => current.filter((item) => item.id !== id)) }
+  return <div className="app-shell" id="top"><a className="skip-link text-small" href="#conteudo">Pular para o conteúdo</a><Header cartCount={cartCount} onOpenCart={() => setCartOpen(true)} onToggleSidebar={() => setSidePanelOpen(true)} searchOpen={searchOpen} searchQuery={searchQuery} onSearchChange={setSearchQuery} onToggleSearch={() => setSearchOpen((open) => !open)} onSelectCategory={selectCategory} activeCategory={category} /><SidePanel open={sidePanelOpen} onClose={() => setSidePanelOpen(false)} />{route.type === 'product' && selectedProduct ? <ProductDetail product={selectedProduct} onAddToCart={addToCart} /> : route.type === 'about' ? <AboutPage /> : <HomePage category={category} query={searchQuery} onSelectCategory={selectCategory} />}<CartDrawer open={cartOpen} cart={cart} onClose={() => setCartOpen(false)} onChangeQuantity={changeQuantity} onRemove={removeFromCart} onClear={() => setCart([])} /><footer className="site-footer"><div className="container footer-grid"><div className="footer-brand"><Logo /><p>moda alternativa<br />para o seu movimento.</p></div><div className="footer-links"><div><p className="footer-heading text-small">navegar</p><a className="text-small" href="#colecao">catálogo</a><a className="text-small" href="#sobre">o que é a Kyullia?</a></div></div><div className="footer-social"><p className="footer-heading text-small">siga</p><a className="social-link text-small" href={catalog.site.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={17} /> @lojakyullia</a></div></div><div className="container footer-bottom"><small>© 2026 Kyullia.</small><a className="back-top text-small" href="#top">voltar ao topo <Icon name="arrow" size={16} /></a></div></footer>{toast && <div className="toast" role="status"><span className="toast-mark">✦</span>{toast}</div>}</div>
 }
 
 export default App
+
