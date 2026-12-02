@@ -1,4 +1,4 @@
-# Corrente Urbana Tripla com Pingente de Pentagrama
+# Corrente Tripla Gótica Alternativa Pentagrama
 
 Uma corrente urbana de três camadas com pingente de pentagrama, feita para trazer peso visual ao look sem perder o movimento. A composição mistura elos diferentes em uma leitura alternativa, rock e gótica.
 

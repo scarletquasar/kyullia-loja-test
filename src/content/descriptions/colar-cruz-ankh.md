@@ -1,4 +1,4 @@
-# Colar Cruz Ankh Prateado Corrente
+# Colar Corrente Prateada Cruz Ansata Egípcia Ankh
 
 O Colar Cruz Ankh combina simbolismo ancestral com um visual contemporâneo e elegante. Inspirado na tradição egípcia, o Ankh representa vida, equilíbrio e continuidade.
 

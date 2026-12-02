@@ -1,4 +1,4 @@
-# Par de Luva Arrastão Longa Preta Rock Gótica Cosplay
+# Par de Luvas Longas Arrastão
 
 Par de luvas arrastão longas em preto, com textura aberta e leitura rock, gótica e alternativa. Uma peça para compor looks de cosplay, festas, produções grunge e visuais darkwear.
 

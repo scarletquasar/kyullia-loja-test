@@ -1,4 +1,4 @@
-# Brinco de Pentagrama Gótico Aço Inox Antialérgico
+# Brinco Gótico Alternativo Pentagrama Invertido
 
 Brinco alternativo de estética gótica, punk e rock, com pingente de pentagrama prateado e acabamento pensado para acompanhar produções de presença.
 

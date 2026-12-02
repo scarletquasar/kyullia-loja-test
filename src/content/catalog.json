@@ -15,11 +15,11 @@
     {
       "id": "ky-001",
       "slug": "brinco-pentagrama-gotico",
-      "name": "Brinco Alternativo Pentagrama Gótico Aço Inox Antialérgico",
+      "name": "Brinco Gótico Alternativo Pentagrama Invertido",
       "category": "Brincos",
       "price": 36,
       "images": [
-        "/products/brinco-pentagrama/00-produto.png"
+        "/products/brinco-pentagrama/01-pentagrama-invertido.webp"
       ],
       "buyUrl": "https://www.mercadolivre.com.br/loja/stepsync-haven-sh-stepsync?item_id=MLB5232761136&category_id=MLB3937&official_store_id=173762&client=recoview-selleritems&recos_listing=true",
       "details": {
@@ -46,11 +46,16 @@
     {
       "id": "ky-002",
       "slug": "colar-cruz-ankh",
-      "name": "Colar Cruz Ankh Prateado Corrente",
+      "name": "Colar Corrente Prateada Cruz Ansata Egípcia Ankh",
       "category": "Correntes",
       "price": 67,
       "images": [
-        "/products/colar-ankh/00-produto.png"
+        "/products/colar-ankh/01-fundo-vermelho.jpg",
+        "/products/colar-ankh/02-fundo-preto.jpg",
+        "/products/colar-ankh/03-fundo-branco.webp",
+        "/products/colar-ankh/04-fundo-branco-3.webp",
+        "/products/colar-ankh/05-proximo-fundo-branco.webp",
+        "/products/colar-ankh/06-mannequin.jpg"
       ],
       "buyUrl": "https://www.instagram.com/lojakyullia/",
       "details": {
@@ -69,11 +74,11 @@
     {
       "id": "ky-003",
       "slug": "corrente-tripla-pentagrama",
-      "name": "Corrente Urbana Tripla com Pingente de Pentagrama",
+      "name": "Corrente Tripla Gótica Alternativa Pentagrama",
       "category": "Correntes",
       "price": 35,
       "images": [
-        "/products/corrente-pentagrama/00-produto.png"
+        "/products/corrente-pentagrama/01-corrente-tripla-pentagrama.png"
       ],
       "buyUrl": "https://www.mercadolivre.com.br/corrente-urbana-tripla-com-pingente-de-pentagrama/up/MLBU3770414306?pdp_filters=seller_id%3A1121711097#polycard_client=recommendations_vip-seller_items-above&reco_backend=ranker-retsys-same-seller&reco_model=fallback_same-seller&reco_client=vip-seller_items-above&reco_item_pos=1&reco_backend_type=low_level&reco_id=73045471-9f5b-4b1b-adfc-5f181de88902&wid=MLB4454163861&sid=recos",
       "details": {
@@ -86,11 +91,12 @@
     {
       "id": "ky-004",
       "slug": "luvas-arrastao",
-      "name": "Par de Luva Arrastão Longa Preta Rock Gótica Cosplay",
+      "name": "Par de Luvas Longas Arrastão",
       "category": "Luvas",
       "price": 22,
       "images": [
-        "/products/luvas-arrastao/00-produto.png"
+        "/products/luvas-arrastao/01-luvas-arrastao.jpg",
+        "/products/luvas-arrastao/02-luvas-arrastao.webp"
       ],
       "buyUrl": "https://www.mercadolivre.com.br/par-de-luva-arrastao-longa-preta-rock-gotica-cosplay/p/MLB56095124#polycard_client=recommendations_vpp-pdp-v2p-pom&reco_backend=ranker_retrieval_system_vpp_v2p&reco_model=fallback_organicos_deduplication&reco_client=vpp-pdp-v2p-pom&reco_item_pos=0&reco_backend_type=low_level&reco_id=72f339f4-de75-43e2-ba1b-3f356918845e&wid=MLB5697780138&sid=recos",
       "details": {
