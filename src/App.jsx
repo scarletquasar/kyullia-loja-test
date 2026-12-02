@@ -24,8 +24,13 @@ const descriptions = {
   'luvas-arrastao': luvasArrastao,
 }
 
+function assetUrl(path) {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
+}
+
 const products = catalog.products.map((product) => ({
   ...product,
+  images: product.images.map(assetUrl),
   description: descriptions[product.slug] || '',
 }))
 
@@ -54,7 +59,7 @@ function Icon({ name, size = 18 }) {
 function Logo() {
   return (
     <a className="brand" href="#top" aria-label="Kyullia, voltar ao topo">
-      <span className="brand-logo-frame"><img className="brand-logo" src="/kyullia-logo.png" alt="Kyullia" /></span>
+      <span className="brand-logo-frame"><img className="brand-logo" src={assetUrl('/kyullia-logo.png')} alt="Kyullia" /></span>
     </a>
   )
 }
@@ -132,7 +137,7 @@ function HomePage() {
 
   return (
     <main id="conteudo">
-      <section className="hero-section" aria-labelledby="hero-title" style={{ '--hero-image': `url("${hero.image}")` }}>
+      <section className="hero-section" aria-labelledby="hero-title" style={{ '--hero-image': `url("${assetUrl(hero.image)}")` }}>
         <div className="hero-image-layer" role="img" aria-label={hero.imageAlt} />
         <div className="container hero-grid">
           <div className="hero-copy">
