@@ -14,7 +14,7 @@
     {
       "id": "ky-001",
       "slug": "brinco-pentagrama-gotico",
-      "name": "Brinco Gótico Alternativo Pentagrama Invertido",
+      "name": "Brinco Pentagrama Invertido",
       "category": "Brincos",
       "price": 40,
       "images": [
@@ -46,7 +46,7 @@
       "id": "ky-002",
       "slug": "colar-cruz-ankh",
       "name": "Colar Corrente Prateada Cruz Ansata Egípcia Ankh",
-      "category": "Correntes",
+      "category": "Colares",
       "price": 45,
       "images": [
         "/products/colar-ankh/01-fundo-vermelho.jpg",
@@ -73,7 +73,7 @@
     {
       "id": "ky-003",
       "slug": "corrente-tripla-pentagrama",
-      "name": "Corrente Tripla Gótica Alternativa Pentagrama",
+      "name": "Corrente Tripla Pentagrama",
       "category": "Correntes",
       "price": 52,
       "images": [
