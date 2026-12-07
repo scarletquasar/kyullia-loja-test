@@ -38,7 +38,7 @@
 html { scroll-behavior: smooth; background: var(--surface-page); }
 body { position: relative; margin: 0; min-width: 320px; overflow-x: hidden; background: var(--surface-page); }
 body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .055; background: #260004 url('/kyullia-loja-test/kyullia-gothic-bg.png') center / cover no-repeat; filter: grayscale(1) sepia(1) hue-rotate(320deg) saturate(5) brightness(.42); mix-blend-mode: screen; }
-body::before { content: ""; position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: .1; background-image: radial-gradient(circle at 14% 12%, color-mix(in oklab, var(--ref-paper) 36%, transparent) 0 1px, transparent 1.4px), repeating-linear-gradient(117deg, color-mix(in oklab, var(--ref-paper) 8%, transparent) 0 1px, transparent 1px 5px); background-size: 23px 27px, 100% 9px; mix-blend-mode: screen; }
+body::before { content: ""; position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: .1; background-image: repeating-linear-gradient(117deg, color-mix(in oklab, var(--ref-paper) 8%, transparent) 0 1px, transparent 1px 5px); background-size: 100% 9px; mix-blend-mode: screen; }
 body, button, input { font-family: var(--font-family-base); }
 button, input { font-size: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
