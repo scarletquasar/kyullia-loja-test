@@ -80,7 +80,6 @@ function leadDescription(source) {
 }
 
 function Header({ onToggleSidebar, searchOpen, searchQuery, onSearchChange, onToggleSearch, onSelectCategory, activeCategory }) {
-  const [accessoriesOpen, setAccessoriesOpen] = useState(false)
   return <header className="site-header">
     <div className="container header-top">
       <Logo />
@@ -89,7 +88,7 @@ function Header({ onToggleSidebar, searchOpen, searchQuery, onSearchChange, onTo
     </div>
     <nav className="hub-nav" aria-label="Navegação principal"><div className="container hub-nav-inner">
       <button className={activeCategory === 'Tudo' ? 'hub-link is-active' : 'hub-link'} type="button" onClick={() => onSelectCategory('Tudo')}>início</button>
-      <div className="hub-dropdown"><button className="hub-link hub-dropdown-trigger" type="button" onClick={() => setAccessoriesOpen((open) => !open)} aria-expanded={accessoriesOpen}>acessórios <Icon name="chevron" size={14} /></button>{accessoriesOpen && <div className="hub-dropdown-menu">{accessoryFilters.map((item) => <button key={item.label} type="button" onClick={() => { setAccessoriesOpen(false); onSelectCategory(item.value) }}>{item.label}</button>)}</div>}</div>
+      <div className="hub-dropdown"><button className="hub-link hub-dropdown-trigger" type="button">acessórios <Icon name="chevron" size={14} /></button><div className="hub-dropdown-menu">{accessoryFilters.map((item) => <button key={item.label} type="button" onClick={() => onSelectCategory(item.value)}>{item.label}</button>)}</div></div>
       <button className={activeCategory === 'Decorações' ? 'hub-link is-active' : 'hub-link'} type="button" onClick={() => onSelectCategory('Decorações')}>decorações</button>
       <button className={activeCategory === 'Maquiagens' ? 'hub-link is-active' : 'hub-link'} type="button" onClick={() => onSelectCategory('Maquiagens')}>maquiagens</button>
       <button className={activeCategory === 'Utilidades' ? 'hub-link is-active' : 'hub-link'} type="button" onClick={() => onSelectCategory('Utilidades')}>utilidades</button>
@@ -115,7 +114,7 @@ function HomePage({ category, query, onSelectCategory }) {
   const normalizedQuery = query.trim().toLowerCase()
   const filteredProducts = products.filter((product) => (category === 'Tudo' || product.category === category) && (!normalizedQuery || `${product.name} ${product.category}`.toLowerCase().includes(normalizedQuery)))
   return <main id="conteudo">
-    <section className="hero-section" aria-labelledby="hero-title"><div className="container hero-grid"><div className="hero-copy"><p className="eyebrow">moda alternativa · kyullia</p><h1 id="hero-title">{hero.title}</h1><button className="button button-accent" type="button" onClick={() => onSelectCategory('Tudo')}>ver peças <Icon name="arrow" size={17} /></button></div></div></section>
+    <section className="hero-section" aria-labelledby="hero-title"><div className="container hero-grid"><div className="hero-copy"><h1 id="hero-title">Kyullia</h1></div></div></section>
     <section className="category-strip" aria-labelledby="category-title"><div className="container category-strip-inner"><p id="category-title" className="eyebrow">explorar</p><div className="category-links"><button className="category-link" type="button" onClick={() => onSelectCategory('Tudo')}>todas as peças</button>{accessoryFilters.slice(0, 2).map((item) => <button key={item.label} className="category-link" type="button" onClick={() => onSelectCategory(item.value)}>{item.label}</button>)}</div></div></section>
     <section className="collection-section section-space" id="colecao" aria-labelledby="collection-title"><div className="container"><div className="section-heading"><h2 id="collection-title">Catálogo</h2></div><div className="collection-controls"><div className="category-filters" aria-label="Filtrar por categoria">{['Tudo', 'Brincos', 'Correntes', 'Luvas'].map((item) => <button key={item} className={category === item ? 'filter-chip is-selected' : 'filter-chip'} type="button" onClick={() => onSelectCategory(item)} aria-pressed={category === item}>{item === 'Correntes' ? 'Colares' : item}</button>)}</div></div>{filteredProducts.length > 0 ? <div className="product-grid">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>Nada por aqui ainda.</h3><p>Essa categoria entra em breve. Volte para o início e continue olhando a coleção atual.</p><button className="button button-outline" type="button" onClick={() => onSelectCategory('Tudo')}>voltar ao início</button></div>}</div></section>
   </main>
