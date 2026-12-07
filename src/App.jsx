@@ -25,11 +25,11 @@ const products = catalog.products.map((product) => ({
 }))
 
 const accessoryFilters = [
-  { label: 'brincos', value: 'Brincos' },
-  { label: 'colares', value: 'Correntes' },
-  { label: 'pulseiras', value: 'Pulseiras' },
-  { label: 'anéis', value: 'Anéis' },
-  { label: 'cintos', value: 'Cintos' },
+  { label: 'Brincos', value: 'Brincos' },
+  { label: 'Colares', value: 'Correntes' },
+  { label: 'Pulseiras', value: 'Pulseiras' },
+  { label: 'Anéis', value: 'Anéis' },
+  { label: 'Cintos', value: 'Cintos' },
 ]
 
 function assetUrl(path) {
@@ -63,6 +63,10 @@ function formatPrice(value) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
 }
 
+function normalizeSearchText(value) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+}
+
 function ProductPrice({ product, detail = false }) {
   return <p className={detail ? 'detail-price' : 'product-price'}>{formatPrice(product.price)}</p>
 }
@@ -79,11 +83,11 @@ function leadDescription(source) {
   return paragraph.replace(/\n/g, ' ').trim()
 }
 
-function Header({ onToggleSidebar, searchOpen, searchQuery, onSearchChange, onToggleSearch, onSelectCategory, activeCategory }) {
+function Header({ onToggleSidebar, searchOpen, searchQuery, onSearchChange, onToggleSearch, onClearSearch, onSelectCategory, activeCategory }) {
   return <header className="site-header">
     <div className="container header-top">
       <Logo />
-      <div className="header-search-area">{searchOpen ? <label className="header-search is-open"><Icon name="search" size={18} /><input autoFocus value={searchQuery} onChange={(event) => onSearchChange(event.target.value)} placeholder="pesquisar peças" aria-label="Pesquisar peças" /><button className="search-clear" type="button" onClick={onToggleSearch} aria-label="Fechar pesquisa"><Icon name="close" size={16} /></button></label> : <button className="header-search-trigger" type="button" onClick={onToggleSearch}><Icon name="search" size={18} /><span>pesquisar</span></button>}</div>
+      <div className="header-search-area">{searchOpen ? <label className="header-search is-open"><Icon name="search" size={18} /><input autoFocus value={searchQuery} onChange={(event) => onSearchChange(event.target.value)} placeholder="pesquisar peças" aria-label="Pesquisar peças" /><button className="search-clear" type="button" onClick={onClearSearch} aria-label="Limpar pesquisa"><Icon name="close" size={16} /></button></label> : <button className="header-search-trigger" type="button" onClick={onToggleSearch}><Icon name="search" size={18} /><span>pesquisar</span></button>}</div>
       <div className="header-actions"><button className="icon-button sidebar-toggle" type="button" onClick={onToggleSidebar} aria-label="Abrir menu lateral"><Icon name="menu" size={21} /></button></div>
     </div>
     <nav className="hub-nav" aria-label="Navegação principal"><div className="container hub-nav-inner">
@@ -111,8 +115,8 @@ function ProductCard({ product }) {
 
 function HomePage({ category, query, onSelectCategory }) {
   const hero = catalog.site.hero
-  const normalizedQuery = query.trim().toLowerCase()
-  const filteredProducts = products.filter((product) => (category === 'Tudo' || product.category === category) && (!normalizedQuery || `${product.name} ${product.category}`.toLowerCase().includes(normalizedQuery)))
+  const normalizedQuery = normalizeSearchText(query.trim())
+  const filteredProducts = products.filter((product) => (category === 'Tudo' || product.category === category) && (!normalizedQuery || normalizeSearchText(`${product.name} ${product.category}`).includes(normalizedQuery)))
   return <main id="conteudo">
     <section className="hero-section" aria-labelledby="hero-title"><div className="container hero-grid"><div className="hero-copy"><h1 id="hero-title">Kyullia</h1></div></div></section>
     <section className="category-strip" aria-labelledby="category-title"><div className="container category-strip-inner"><p id="category-title" className="eyebrow">explorar</p><div className="category-links"><button className="category-link" type="button" onClick={() => onSelectCategory('Tudo')}>todas as peças</button>{accessoryFilters.slice(0, 2).map((item) => <button key={item.label} className="category-link" type="button" onClick={() => onSelectCategory(item.value)}>{item.label}</button>)}</div></div></section>
@@ -153,7 +157,7 @@ function App() {
   function addToCart(product) { setCart((current) => { const existing = current.find((item) => item.id === product.id); return existing ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item) : [...current, { id: product.id, name: product.name, price: product.price, images: product.images, quantity: 1 }] }); setToast(`${product.name} foi adicionado ao carrinho.`) }
   function changeQuantity(id, delta) { setCart((current) => current.map((item) => item.id === id ? { ...item, quantity: Math.max(1, item.quantity + delta) } : item)) }
   function removeFromCart(id) { setCart((current) => current.filter((item) => item.id !== id)) }
-  return <div className="app-shell" id="top"><a className="skip-link text-small" href="#conteudo">Pular para o conteúdo</a><Header onToggleSidebar={() => setSidePanelOpen(true)} searchOpen={searchOpen} searchQuery={searchQuery} onSearchChange={setSearchQuery} onToggleSearch={() => setSearchOpen((open) => !open)} onSelectCategory={selectCategory} activeCategory={category} /><SidePanel open={sidePanelOpen} onClose={() => setSidePanelOpen(false)} />{route.type === 'product' && selectedProduct ? <ProductDetail product={selectedProduct} /> : route.type === 'about' ? <AboutPage /> : <HomePage category={category} query={searchQuery} onSelectCategory={selectCategory} />}<footer className="site-footer"><div className="container footer-grid"><div className="footer-brand"><Logo /><p>moda alternativa<br />para o seu movimento.</p></div><div className="footer-links"><div><p className="footer-heading text-small">navegar</p><a className="text-small" href="#colecao">catálogo</a><a className="text-small" href="#sobre">o que é a Kyullia?</a></div></div><div className="footer-social"><p className="footer-heading text-small">siga</p><a className="social-link text-small" href={catalog.site.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={17} /> @lojakyullia</a></div></div><div className="container footer-bottom"><small>© 2026 Kyullia.</small><a className="back-top text-small" href="#top">voltar ao topo <Icon name="arrow" size={16} /></a></div></footer>{toast && <div className="toast" role="status"><span className="toast-mark">✦</span>{toast}</div>}</div>
+  return <div className="app-shell" id="top"><a className="skip-link text-small" href="#conteudo">Pular para o conteúdo</a><Header onToggleSidebar={() => setSidePanelOpen(true)} searchOpen={searchOpen} searchQuery={searchQuery} onSearchChange={setSearchQuery} onToggleSearch={() => setSearchOpen((open) => !open)} onClearSearch={() => setSearchQuery('')} onSelectCategory={selectCategory} activeCategory={category} /><SidePanel open={sidePanelOpen} onClose={() => setSidePanelOpen(false)} />{route.type === 'product' && selectedProduct ? <ProductDetail product={selectedProduct} /> : route.type === 'about' ? <AboutPage /> : <HomePage category={category} query={searchQuery} onSelectCategory={selectCategory} />}<footer className="site-footer"><div className="container footer-grid"><div className="footer-brand"><Logo /><p>moda alternativa<br />para o seu movimento.</p></div><div className="footer-links"><div><p className="footer-heading text-small">navegar</p><a className="text-small" href="#colecao">catálogo</a><a className="text-small" href="#sobre">o que é a Kyullia?</a></div></div><div className="footer-social"><p className="footer-heading text-small">siga</p><a className="social-link text-small" href={catalog.site.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={17} /> @lojakyullia</a></div></div><div className="container footer-bottom"><small>© 2026 Kyullia.</small><a className="back-top text-small" href="#top">voltar ao topo <Icon name="arrow" size={16} /></a></div></footer>{toast && <div className="toast" role="status"><span className="toast-mark">✦</span>{toast}</div>}</div>
 }
 
 export default App
