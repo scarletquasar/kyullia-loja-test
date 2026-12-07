@@ -32,7 +32,26 @@ const accessoryFilters = [
   { label: 'Cintos', value: 'Cintos' },
 ]
 
+const categoryCards = [
+  { label: 'Todas', value: 'Tudo', slug: 'tudo', image: '/kyullia-hero-bracelets.png', imageAlt: 'Seleção de acessórios Kyullia' },
+  { label: 'Maquiagens', value: 'Maquiagens', slug: 'maquiagens', image: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=500&q=80', imageAlt: 'Maquiagem e pincéis' },
+  { label: 'Brincos', value: 'Brincos', slug: 'brincos', image: '/products/brinco-pentagrama/01-pentagrama-invertido.webp', imageAlt: 'Brinco de pentagrama' },
+  { label: 'Colares', value: 'Correntes', slug: 'colares', image: '/products/colar-ankh/01-fundo-vermelho.jpg', imageAlt: 'Colar de cruz ansata' },
+  { label: 'Pulseiras', value: 'Pulseiras', slug: 'pulseiras', image: '/kyullia-hero-bracelets.png', imageAlt: 'Pulseiras góticas' },
+  { label: 'Anéis', value: 'Anéis', slug: 'aneis', image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=500&q=80', imageAlt: 'Anel prateado' },
+  { label: 'Cintos', value: 'Cintos', slug: 'cintos', image: '/products/corrente-pentagrama/01-corrente-tripla-pentagrama.png', imageAlt: 'Corrente e acessórios metálicos' },
+]
+
+const categoryValuesBySlug = Object.fromEntries(categoryCards.map((item) => [item.slug, item.value]))
+
+function categoryLabel(value) {
+  if (value === 'Tudo') return 'Todas'
+  if (value === 'Correntes') return 'Colares'
+  return value
+}
+
 function assetUrl(path) {
+  if (/^https?:\/\//.test(path)) return path
   return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
 }
 
@@ -75,6 +94,7 @@ function getRoute() {
   const hash = window.location.hash.replace(/^#/, '')
   if (hash === 'sobre') return { type: 'about' }
   if (hash.startsWith('produto/')) return { type: 'product', slug: hash.replace('produto/', '') }
+  if (hash.startsWith('categoria/')) return { type: 'category', categorySlug: hash.replace('categoria/', '') }
   return { type: 'home' }
 }
 
@@ -83,12 +103,12 @@ function leadDescription(source) {
   return paragraph.replace(/\n/g, ' ').trim()
 }
 
-function Header({ onToggleSidebar, searchOpen, searchQuery, onSearchChange, onToggleSearch, onClearSearch, onSelectCategory, activeCategory }) {
+function Header({ searchOpen, searchQuery, onSearchChange, onToggleSearch, onClearSearch, onSelectCategory, activeCategory }) {
   return <header className="site-header">
     <div className="container header-top">
       <Logo />
       <div className="header-search-area">{searchOpen ? <label className="header-search is-open"><Icon name="search" size={18} /><input autoFocus value={searchQuery} onChange={(event) => onSearchChange(event.target.value)} placeholder="pesquisar peças" aria-label="Pesquisar peças" /><button className="search-clear" type="button" onClick={onClearSearch} aria-label="Limpar pesquisa"><Icon name="close" size={16} /></button></label> : <button className="header-search-trigger" type="button" onClick={onToggleSearch}><Icon name="search" size={18} /><span>pesquisar</span></button>}</div>
-      <div className="header-actions"><button className="icon-button sidebar-toggle" type="button" onClick={onToggleSidebar} aria-label="Abrir menu lateral"><Icon name="menu" size={21} /></button></div>
+      <div className="header-actions" aria-hidden="true" />
     </div>
     <nav className="hub-nav" aria-label="Navegação principal"><div className="container hub-nav-inner">
       <button className={activeCategory === 'Tudo' ? 'hub-link is-active' : 'hub-link'} type="button" onClick={() => onSelectCategory('Tudo')}>início</button>
@@ -100,10 +120,6 @@ function Header({ onToggleSidebar, searchOpen, searchQuery, onSearchChange, onTo
   </header>
 }
 
-function SidePanel({ open, onClose }) {
-  return <><button className={open ? 'side-panel-backdrop is-open' : 'side-panel-backdrop'} type="button" onClick={onClose} aria-label="Fechar menu lateral" /><aside className={open ? 'side-panel is-open' : 'side-panel'} aria-label="Menu lateral"><div className="side-panel-top"><p className="eyebrow">navegar</p><button className="icon-button" type="button" onClick={onClose} aria-label="Fechar menu"><Icon name="close" /></button></div><a href="#sobre" onClick={onClose}>o que é a kyullia?</a></aside></>
-}
-
 function MarketplaceButton({ product }) {
   return <a className="marketplace-button" href={product.buyUrl} target="_blank" rel="noreferrer" aria-label={`Abrir ${product.name} no Mercado Livre`}><img src={assetUrl('/mercado-livre-logo.png')} alt="" /></a>
 }
@@ -113,15 +129,38 @@ function ProductCard({ product }) {
   return <article className="product-card"><a className="product-image-wrap" href={productHref} aria-label={'Ver detalhes de ' + product.name}><img src={product.images[0]} alt={product.name + ', ' + product.category} loading="lazy" decoding="async" /></a><div className="product-info"><small className="product-category">{product.category}</small><h3><a href={productHref}>{product.name}</a></h3><div className="product-price-line"><ProductPrice product={product} /><MarketplaceButton product={product} /></div></div></article>
 }
 
+function HeroCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const product = products[activeIndex]
+  useEffect(() => {
+    const timer = window.setInterval(() => setActiveIndex((current) => (current + 1) % products.length), 4200)
+    return () => window.clearInterval(timer)
+  }, [])
+  return <a className="hero-carousel" href={'#produto/' + product.slug} aria-label={'Ver ' + product.name} aria-live="polite"><span className="hero-carousel-image"><img src={product.images[0]} alt={product.name} /></span><span className="hero-carousel-copy"><small>{product.category}</small><strong>{product.name}</strong><em>ver item <Icon name="arrow" size={14} /></em></span></a>
+}
+
+function CategoryBubble({ category }) {
+  return <a className="category-bubble" href={'#categoria/' + category.slug} aria-label={'Abrir catálogo de ' + category.label}><span className="category-bubble-image"><img src={assetUrl(category.image)} alt={category.imageAlt} loading="lazy" /></span><span>{category.label}</span></a>
+}
+
+function CategoryStrip() {
+  return <section className="category-strip" aria-labelledby="category-title"><div className="container category-strip-inner"><p id="category-title" className="eyebrow">Explorar</p><div className="category-bubbles">{categoryCards.map((category) => <CategoryBubble key={category.slug} category={category} />)}</div></div></section>
+}
+
 function HomePage({ category, query, onSelectCategory }) {
-  const hero = catalog.site.hero
   const normalizedQuery = normalizeSearchText(query.trim())
   const filteredProducts = products.filter((product) => (category === 'Tudo' || product.category === category) && (!normalizedQuery || normalizeSearchText(`${product.name} ${product.category}`).includes(normalizedQuery)))
   return <main id="conteudo">
-    <section className="hero-section" aria-labelledby="hero-title"><div className="container hero-grid"><div className="hero-copy"><h1 id="hero-title">Kyullia</h1></div></div></section>
-    <section className="category-strip" aria-labelledby="category-title"><div className="container category-strip-inner"><p id="category-title" className="eyebrow">explorar</p><div className="category-links"><button className="category-link" type="button" onClick={() => onSelectCategory('Tudo')}>todas as peças</button>{accessoryFilters.slice(0, 2).map((item) => <button key={item.label} className="category-link" type="button" onClick={() => onSelectCategory(item.value)}>{item.label}</button>)}</div></div></section>
+    <section className="hero-section" aria-labelledby="hero-title"><div className="container hero-grid"><a className="hero-side-link" href="#sobre">O que é a loja Kyullia? <Icon name="arrow" size={16} /></a><div className="hero-copy"><h1 id="hero-title">Kyullia</h1></div><HeroCarousel /></div></section>
+    <CategoryStrip />
     <section className="collection-section section-space" id="colecao" aria-labelledby="collection-title"><div className="container"><div className="section-heading"><h2 id="collection-title">Catálogo</h2></div><div className="collection-controls"><div className="category-filters" aria-label="Filtrar por categoria">{['Tudo', 'Brincos', 'Correntes', 'Luvas'].map((item) => <button key={item} className={category === item ? 'filter-chip is-selected' : 'filter-chip'} type="button" onClick={() => onSelectCategory(item)} aria-pressed={category === item}>{item === 'Correntes' ? 'Colares' : item}</button>)}</div></div>{filteredProducts.length > 0 ? <div className="product-grid">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>Nada por aqui ainda.</h3><p>Essa categoria entra em breve. Volte para o início e continue olhando a coleção atual.</p><button className="button button-outline" type="button" onClick={() => onSelectCategory('Tudo')}>voltar ao início</button></div>}</div></section>
   </main>
+}
+
+function CategoryPage({ value }) {
+  const filteredProducts = products.filter((product) => value === 'Tudo' || product.category === value)
+  const label = categoryLabel(value)
+  return <main className="catalog-page" id="conteudo"><section className="catalog-page-heading"><div className="container"><p className="eyebrow">catálogo</p><h1>Catálogo - {label}</h1></div></section><section className="collection-section section-space"><div className="container">{filteredProducts.length > 0 ? <div className="product-grid">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>Nada por aqui ainda.</h3><p>Essa categoria entra em breve. Volte ao catálogo para continuar olhando a coleção atual.</p><a className="button button-outline" href="#colecao">voltar ao catálogo</a></div>}</div></section></main>
 }
 
 function ProductDetail({ product }) {
@@ -131,7 +170,7 @@ function ProductDetail({ product }) {
 }
 
 function AboutPage() {
-  return <main className="content-page" id="conteudo"><div className="container narrow-content"><p className="eyebrow">kyullia</p><h1>O que é a Kyullia?</h1><p>A Kyullia é um espaço para quem encontra beleza no lado alternativo do movimento, da imagem e da expressão.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate, neque sed fermentum porttitor, justo lectus volutpat lectus, vitae facilisis erat eros non libero. Integer finibus, velit at porta convallis, nisl lacus fermentum nibh, vitae luctus lorem justo a massa.</p><a className="text-link" href="#top">voltar para o início <Icon name="arrow" size={16} /></a></div></main>
+  return <main className="content-page" id="conteudo"><div className="container narrow-content"><p className="eyebrow">kyullia</p><h1>O que é a loja Kyullia?</h1><p>A Kyullia é um espaço para quem encontra beleza no lado alternativo do movimento, da imagem e da expressão.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate, neque sed fermentum porttitor, justo lectus volutpat lectus, vitae facilisis erat eros non libero. Integer finibus, velit at porta convallis, nisl lacus fermentum nibh, vitae luctus lorem justo a massa.</p><a className="text-link" href="#top">voltar para o início <Icon name="arrow" size={16} /></a></div></main>
 }
 
 function CartDrawer({ open, cart, onClose, onChangeQuantity, onRemove, onClear }) {
@@ -144,20 +183,20 @@ function App() {
   const [category, setCategory] = useState('Tudo')
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
-  const [sidePanelOpen, setSidePanelOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
   const [cart, setCart] = useState(() => { try { return JSON.parse(localStorage.getItem('kyullia-cart') || '[]') } catch { return [] } })
   const [toast, setToast] = useState('')
   useEffect(() => { const onHashChange = () => { setRoute(getRoute()); window.scrollTo({ top: 0, behavior: 'smooth' }) }; window.addEventListener('hashchange', onHashChange); return () => window.removeEventListener('hashchange', onHashChange) }, [])
   useEffect(() => { localStorage.setItem('kyullia-cart', JSON.stringify(cart)) }, [cart])
-  useEffect(() => { const current = products.find((product) => product.slug === route.slug); document.title = route.type === 'about' ? 'O que é a Kyullia? — Kyullia' : current ? `${current.name} — Kyullia` : 'Kyullia — Vista o seu movimento' }, [route])
+  useEffect(() => { const current = products.find((product) => product.slug === route.slug); const categoryValue = categoryValuesBySlug[route.categorySlug] || 'Tudo'; document.title = route.type === 'about' ? 'O que é a loja Kyullia? — Kyullia' : route.type === 'category' ? `Catálogo - ${categoryLabel(categoryValue)} — Kyullia` : current ? `${current.name} — Kyullia` : 'Kyullia — Vista o seu movimento' }, [route])
   useEffect(() => { if (!toast) return undefined; const timer = window.setTimeout(() => setToast(''), 2600); return () => window.clearTimeout(timer) }, [toast])
   const selectedProduct = products.find((product) => product.slug === route.slug)
   function selectCategory(nextCategory) { setCategory(nextCategory); if (route.type !== 'home') window.location.hash = 'colecao'; window.setTimeout(() => document.getElementById('colecao')?.scrollIntoView({ behavior: 'smooth' }), 0) }
   function addToCart(product) { setCart((current) => { const existing = current.find((item) => item.id === product.id); return existing ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item) : [...current, { id: product.id, name: product.name, price: product.price, images: product.images, quantity: 1 }] }); setToast(`${product.name} foi adicionado ao carrinho.`) }
   function changeQuantity(id, delta) { setCart((current) => current.map((item) => item.id === id ? { ...item, quantity: Math.max(1, item.quantity + delta) } : item)) }
   function removeFromCart(id) { setCart((current) => current.filter((item) => item.id !== id)) }
-  return <div className="app-shell" id="top"><a className="skip-link text-small" href="#conteudo">Pular para o conteúdo</a><Header onToggleSidebar={() => setSidePanelOpen(true)} searchOpen={searchOpen} searchQuery={searchQuery} onSearchChange={setSearchQuery} onToggleSearch={() => setSearchOpen((open) => !open)} onClearSearch={() => setSearchQuery('')} onSelectCategory={selectCategory} activeCategory={category} /><SidePanel open={sidePanelOpen} onClose={() => setSidePanelOpen(false)} />{route.type === 'product' && selectedProduct ? <ProductDetail product={selectedProduct} /> : route.type === 'about' ? <AboutPage /> : <HomePage category={category} query={searchQuery} onSelectCategory={selectCategory} />}<footer className="site-footer"><div className="container footer-grid"><div className="footer-brand"><Logo /><p>moda alternativa<br />para o seu movimento.</p></div><div className="footer-links"><div><p className="footer-heading text-small">navegar</p><a className="text-small" href="#colecao">catálogo</a><a className="text-small" href="#sobre">o que é a Kyullia?</a></div></div><div className="footer-social"><p className="footer-heading text-small">siga</p><a className="social-link text-small" href={catalog.site.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={17} /> @lojakyullia</a></div></div><div className="container footer-bottom"><small>© 2026 Kyullia.</small><a className="back-top text-small" href="#top">voltar ao topo <Icon name="arrow" size={16} /></a></div></footer>{toast && <div className="toast" role="status"><span className="toast-mark">✦</span>{toast}</div>}</div>
+  const categoryPageValue = categoryValuesBySlug[route.categorySlug] || 'Tudo'
+  return <div className="app-shell" id="top"><a className="skip-link text-small" href="#conteudo">Pular para o conteúdo</a><Header searchOpen={searchOpen} searchQuery={searchQuery} onSearchChange={setSearchQuery} onToggleSearch={() => setSearchOpen((open) => !open)} onClearSearch={() => setSearchQuery('')} onSelectCategory={selectCategory} activeCategory={category} />{route.type === 'product' && selectedProduct ? <ProductDetail product={selectedProduct} /> : route.type === 'about' ? <AboutPage /> : route.type === 'category' ? <CategoryPage value={categoryPageValue} /> : <HomePage category={category} query={searchQuery} onSelectCategory={selectCategory} />}<footer className="site-footer"><div className="container footer-grid"><div className="footer-brand"><Logo /><p>moda alternativa<br />para o seu movimento.</p></div><div className="footer-links"><div><p className="footer-heading text-small">navegar</p><a className="text-small" href="#colecao">catálogo</a><a className="text-small" href="#sobre">o que é a loja Kyullia?</a></div></div><div className="footer-social"><p className="footer-heading text-small">siga</p><a className="social-link text-small" href={catalog.site.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={17} /> @lojakyullia</a></div></div><div className="container footer-bottom"><small>© 2026 Kyullia.</small><a className="back-top text-small" href="#top">voltar ao topo <Icon name="arrow" size={16} /></a></div></footer>{toast && <div className="toast" role="status"><span className="toast-mark">✦</span>{toast}</div>}</div>
 }
 
 export default App
