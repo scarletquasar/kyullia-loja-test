@@ -47,7 +47,7 @@ jobs:
           path: ./dist
 
       - name: Wait for artifact indexing
-        run: Start-Sleep -Seconds 15
+        run: sleep 15
 
       - name: Deploy
         id: deployment
