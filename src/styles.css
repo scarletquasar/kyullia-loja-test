@@ -9,7 +9,6 @@
   --ref-muted: oklch(69% 0.018 78);
   --ref-logo-red: #800101;
   --ref-logo-red-bright: #b80808;
-  --ref-burgundy: #5F0027;
   --ref-acid: oklch(87% 0.14 105);
   --surface-page: var(--ref-void);
   --surface-raised: var(--ref-ink);
@@ -109,8 +108,8 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .hero-carousel-copy small { color: var(--accent-primary-hover); text-transform: uppercase; letter-spacing: .08em; }
 .hero-carousel-copy strong { overflow: hidden; color: var(--text-primary); font-size: .92rem; line-height: 1.16; text-overflow: ellipsis; }
 .hero-carousel-copy em { display: inline-flex; align-items: center; gap: 5px; color: var(--text-muted); font-size: .78rem; font-style: normal; }
-.hero-carousel-next { position: absolute; top: 50%; right: 10px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; color: #fff; background: var(--ref-burgundy); transform: translateY(-50%); }
-.hero-carousel-next:hover { color: #fff; background: color-mix(in oklab, var(--ref-burgundy) 76%, var(--ref-logo-red-bright)); }
+.hero-carousel-next { position: absolute; top: 50%; right: 10px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; color: #292522; background: #d8d4cf; transform: translateY(-50%); }
+.hero-carousel-next:hover { color: #000; background: #eeeae5; }
 .hero-carousel-dots { position: absolute; right: 0; bottom: 12px; left: 0; display: flex; justify-content: center; gap: 7px; }
 .hero-carousel-dot { width: 7px; height: 7px; padding: 0; border: 1px solid var(--text-muted); border-radius: 50%; background: transparent; }
 .hero-carousel-dot.is-active { border-color: var(--accent-primary-hover); background: var(--accent-primary-hover); }
@@ -166,11 +165,11 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .empty-state { display: grid; place-items: center; gap: 15px; min-height: 300px; padding: 45px; border: 1px dashed var(--border-strong); text-align: center; }
 .empty-state-mark { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid var(--accent-primary); border-radius: 50%; color: var(--accent-primary-hover); font-family: var(--font-family-serif); font-size: 1.7rem; }
 .empty-state p { max-width: 370px; color: var(--text-muted); }
-.page-back-button { display: grid; place-items: center; width: 50px; height: 50px; margin: 0 auto 26px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #650008 0%, #b30d1d 52%, #f0443f 100%); box-shadow: 0 8px 20px color-mix(in oklab, var(--accent-primary) 28%, transparent); transition: transform .2s ease, filter .2s ease; }
+.page-back-button { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 26px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #650008 0%, #b30d1d 52%, #f0443f 100%); box-shadow: 0 8px 20px color-mix(in oklab, var(--accent-primary) 28%, transparent); transition: transform .2s ease, filter .2s ease; }
 .page-back-button:hover { filter: brightness(1.13); transform: translateY(-2px); }
 
 .product-detail-page { padding-bottom: 80px; }
-.product-breadcrumb { display: grid; justify-items: center; gap: 8px; padding-block: 22px; border-bottom: 1px solid var(--border-subtle); color: var(--text-muted); }
+.product-breadcrumb { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 22px; border-bottom: 1px solid var(--border-subtle); color: var(--text-muted); }
 .product-breadcrumb .page-back-button { margin: 0; }
 .product-simple-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(320px, .72fr); align-items: center; gap: 76px; padding-top: 54px; }
 .product-gallery { min-width: 0; }
@@ -287,7 +286,7 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
   .product-info h3 { font-size: 1rem; }
   .product-price { font-size: 1.05rem; }
   .marketplace-button { width: 29px; height: 29px; flex-basis: 29px; }
-  .product-breadcrumb { justify-items: center; gap: 8px; }
+  .product-breadcrumb { align-items: flex-start; flex-direction: column; gap: 8px; }
   .product-simple-grid { padding-top: 28px; }
   .product-detail-copy h1 { font-size: clamp(3.1rem, 16vw, 5rem); }
   .product-thumbnails { grid-template-columns: repeat(4, 1fr); }

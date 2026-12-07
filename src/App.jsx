@@ -60,8 +60,8 @@ function assetUrl(path) {
   return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
 }
 
-function Icon({ name, size = 18, strokeWidth = 1.7 }) {
-  const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
+function Icon({ name, size = 18 }) {
+  const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.7', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
   const paths = {
     arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
     arrowLeft: <><path d="M19 12H5" /><path d="m11 6-6 6 6 6" /></>,
@@ -166,7 +166,7 @@ function HeroCarousel() {
     if (Math.abs(distance) > 45) moveCarousel(distance < 0 ? 1 : -1)
     setDragStart(null)
   }
-  return <div className="hero-carousel" onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} onPointerCancel={() => setDragStart(null)}><a className="hero-carousel-link" href={'#produto/' + product.slug} aria-label={'Acessar ' + product.name} aria-live="polite"><span className="hero-carousel-image"><img src={carouselImage} alt={product.name} /></span><span className="hero-carousel-copy"><small>{product.category}</small><strong>{product.name}</strong><em><Icon name="eye" size={15} />acessar item</em></span></a><button className="hero-carousel-next" type="button" onPointerDown={(event) => event.stopPropagation()} onClick={() => moveCarousel(1)} aria-label="Próximo anúncio"><Icon name="arrow" size={20} strokeWidth={3} /></button><div className="hero-carousel-dots" aria-label="Anúncios do carrossel">{carouselProducts.map((item, index) => <button key={item.id} className={index === activeIndex ? 'hero-carousel-dot is-active' : 'hero-carousel-dot'} type="button" onPointerDown={(event) => event.stopPropagation()} onClick={() => setActiveIndex(index)} aria-label={'Ver anúncio ' + (index + 1)} aria-current={index === activeIndex ? 'true' : undefined} />)}</div></div>
+  return <div className="hero-carousel" onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} onPointerCancel={() => setDragStart(null)}><a className="hero-carousel-link" href={'#produto/' + product.slug} aria-label={'Acessar ' + product.name} aria-live="polite"><span className="hero-carousel-image"><img src={carouselImage} alt={product.name} /></span><span className="hero-carousel-copy"><small>{product.category}</small><strong>{product.name}</strong><em><Icon name="eye" size={15} />acessar item</em></span></a><button className="hero-carousel-next" type="button" onPointerDown={(event) => event.stopPropagation()} onClick={() => moveCarousel(1)} aria-label="Próximo anúncio"><Icon name="arrow" size={20} /></button><div className="hero-carousel-dots" aria-label="Anúncios do carrossel">{carouselProducts.map((item, index) => <button key={item.id} className={index === activeIndex ? 'hero-carousel-dot is-active' : 'hero-carousel-dot'} type="button" onPointerDown={(event) => event.stopPropagation()} onClick={() => setActiveIndex(index)} aria-label={'Ver anúncio ' + (index + 1)} aria-current={index === activeIndex ? 'true' : undefined} />)}</div></div>
 }
 
 function CategoryBubble({ category }) {
