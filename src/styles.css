@@ -99,7 +99,7 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .hero-side-link:hover { color: var(--accent-primary-hover); border-color: var(--accent-primary-hover); }
 .hero-copy { width: 100%; max-width: none; text-align: center; }
 .hero-copy h1 { max-width: none; margin: 0; font-family: "UnifrakturMaguntia", "MedievalSharp", cursive; font-size: clamp(4.5rem, 12vw, 10rem); line-height: .9; letter-spacing: 0; }
-.hero-carousel { position: relative; display: flex; align-items: center; justify-self: end; width: min(100%, 390px); min-height: 156px; padding: 16px 48px 36px 16px; border: 1px solid var(--border-subtle); background: color-mix(in oklab, var(--ref-ink) 78%, transparent); touch-action: pan-y; user-select: none; transition: border-color .2s ease, transform .2s ease; }
+.hero-carousel { position: relative; display: flex; align-items: center; justify-self: end; width: min(100%, 390px); min-height: 156px; padding: 16px 48px 36px 16px; border: 1px solid var(--border-subtle); border-radius: 9px; background: color-mix(in oklab, var(--ref-ink) 78%, transparent); touch-action: pan-y; user-select: none; transition: border-color .2s ease, transform .2s ease; }
 .hero-carousel:hover { border-color: var(--accent-primary-hover); transform: translateY(-3px); }
 .hero-carousel-link { display: flex; align-items: center; gap: 16px; width: 100%; min-width: 0; }
 .hero-carousel-image { display: block; width: 118px; height: 118px; flex: 0 0 118px; overflow: hidden; background: var(--surface-card); }
@@ -108,8 +108,8 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .hero-carousel-copy small { color: var(--accent-primary-hover); text-transform: uppercase; letter-spacing: .08em; }
 .hero-carousel-copy strong { overflow: hidden; color: var(--text-primary); font-size: .92rem; line-height: 1.16; text-overflow: ellipsis; }
 .hero-carousel-copy em { display: inline-flex; align-items: center; gap: 5px; color: var(--text-muted); font-size: .78rem; font-style: normal; }
-.hero-carousel-next { position: absolute; top: 50%; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--border-subtle); color: var(--text-primary); background: color-mix(in oklab, var(--ref-void) 78%, transparent); transform: translateY(-50%); }
-.hero-carousel-next:hover { border-color: var(--accent-primary-hover); color: var(--accent-primary-hover); }
+.hero-carousel-next { position: absolute; top: 50%; right: 10px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; color: #292522; background: #d8d4cf; transform: translateY(-50%); }
+.hero-carousel-next:hover { color: #000; background: #eeeae5; }
 .hero-carousel-dots { position: absolute; right: 0; bottom: 12px; left: 0; display: flex; justify-content: center; gap: 7px; }
 .hero-carousel-dot { width: 7px; height: 7px; padding: 0; border: 1px solid var(--text-muted); border-radius: 50%; background: transparent; }
 .hero-carousel-dot.is-active { border-color: var(--accent-primary-hover); background: var(--accent-primary-hover); }

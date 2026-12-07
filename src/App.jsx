@@ -31,7 +31,6 @@ const accessoryFilters = [
   { label: 'Luvas', value: 'Luvas' },
   { label: 'Pulseiras', value: 'Pulseiras' },
   { label: 'Anéis', value: 'Anéis' },
-  { label: 'Cintos', value: 'Cintos' },
 ]
 
 const categoryCards = [
@@ -43,7 +42,6 @@ const categoryCards = [
   { label: 'Luvas', value: 'Luvas', slug: 'luvas', image: '/products/luvas-arrastao/01-luvas-arrastao.jpg', imageAlt: 'Luvas longas arrastão' },
   { label: 'Pulseiras', value: 'Pulseiras', slug: 'pulseiras', image: '/kyullia-hero-bracelets.png', imageAlt: 'Pulseiras góticas' },
   { label: 'Anéis', value: 'Anéis', slug: 'aneis', image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=500&q=80', imageAlt: 'Anel prateado' },
-  { label: 'Cintos', value: 'Cintos', slug: 'cintos', image: '/products/corrente-pentagrama/01-corrente-tripla-pentagrama.png', imageAlt: 'Corrente e acessórios metálicos' },
 ]
 
 const categoryValuesBySlug = Object.fromEntries(categoryCards.map((item) => [item.slug, item.value]))
