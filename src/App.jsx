@@ -181,7 +181,7 @@ function HomePage({ category, query, onSelectCategory }) {
   const normalizedQuery = normalizeSearchText(query.trim())
   const filteredProducts = products.filter((product) => (category === 'Tudo' || product.category === category) && (!normalizedQuery || normalizeSearchText(`${product.name} ${product.category}`).includes(normalizedQuery)))
   return <main id="conteudo">
-    <section className="hero-section" aria-labelledby="hero-title"><div className="container hero-grid"><a className="hero-side-link" href="#sobre" aria-label="O que é a loja Kyullia?"><Icon name="arrow" size={22} /></a><div className="hero-copy"><h1 id="hero-title">Kyullia</h1></div><HeroCarousel /></div></section>
+    <section className="hero-section" aria-labelledby="hero-title"><div className="container hero-grid"><a className="hero-side-link" href="#sobre" aria-label="O que é a loja Kyullia?">O que é a loja Kyullia? <Icon name="arrow" size={16} /></a><div className="hero-copy"><h1 id="hero-title">Kyullia</h1></div><HeroCarousel /></div></section>
     <CategoryStrip />
     <section className="collection-section section-space" id="colecao" aria-labelledby="collection-title"><div className="container"><div className="section-heading"><h2 id="collection-title">Catálogo</h2></div>{filteredProducts.length > 0 ? <div className="product-grid">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>Nada por aqui ainda.</h3><p>Essa categoria entra em breve. Volte para o início e continue olhando a coleção atual.</p></div>}</div></section>
   </main>
@@ -204,7 +204,7 @@ function PageBackButton() {
 function ProductDetail({ product }) {
   const [selectedImage, setSelectedImage] = useState(product.images[0])
   useEffect(() => setSelectedImage(product.images[0]), [product.slug, product.images])
-  return <main className="product-detail-page" id="conteudo"><div className="container product-breadcrumb"><PageBackButton /></div><section className="container product-simple-grid" aria-labelledby="product-title"><div className="product-gallery"><div className="product-detail-main-image"><img src={selectedImage} alt={product.name + ', imagem do produto'} /></div>{product.images.length > 1 && <div className="product-thumbnails" aria-label="Galeria do produto">{product.images.map((image, index) => <button key={image} className={selectedImage === image ? 'product-thumbnail is-selected' : 'product-thumbnail'} type="button" onClick={() => setSelectedImage(image)} aria-label={`Ver imagem ${index + 1} de ${product.name}`}><img src={image} alt="" /></button>)}</div>}</div><div className="product-detail-copy"><p className="eyebrow">{product.category}</p><h1 id="product-title">{product.name}</h1><ProductPrice product={product} detail /><div className="product-detail-sections"><p className="detail-section-title">Descrição:</p><p className="detail-section-title">Informações do Produto:</p></div><div className="detail-actions"><a className="button button-outline" href={product.buyUrl} target="_blank" rel="noreferrer">Comprar pelo Mercado Livre</a></div></div></section></main>
+  return <main className="product-detail-page" id="conteudo"><div className="container product-breadcrumb"><PageBackButton /></div><section className="container product-simple-grid" aria-labelledby="product-title"><div className="product-gallery"><div className="product-detail-main-image"><img src={selectedImage} alt={product.name + ', imagem do produto'} /></div>{product.images.length > 1 && <div className="product-thumbnails" aria-label="Galeria do produto">{product.images.map((image, index) => <button key={image} className={selectedImage === image ? 'product-thumbnail is-selected' : 'product-thumbnail'} type="button" onClick={() => setSelectedImage(image)} aria-label={`Ver imagem ${index + 1} de ${product.name}`}><img src={image} alt="" /></button>)}</div>}</div><div className="product-detail-copy"><p className="eyebrow">{product.category}</p><h1 id="product-title">{product.name}</h1><ProductPrice product={product} detail /><div className="product-detail-sections"><p className="detail-section-title">Descrição:</p><p className="detail-section-title">Informações do Produto:</p></div><div className="detail-actions"><a className="button button-outline" href={product.buyUrl} target="_blank" rel="noreferrer">Comprar pelo Mercado Livre</a></div><p className="purchase-note">Compra disponível pelo anúncio no Mercado Livre.</p></div></section></main>
 }
 
 function AboutPage() {
@@ -240,5 +240,4 @@ function App() {
 }
 
 export default App
-
 
