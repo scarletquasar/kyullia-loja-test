@@ -146,10 +146,14 @@ function HeroCarousel() {
   const [dragStart, setDragStart] = useState(null)
   const carouselProducts = products.slice(0, 5)
   const product = carouselProducts[activeIndex]
+  const [carouselImage, setCarouselImage] = useState(() => product.images[Math.floor(Math.random() * product.images.length)])
   useEffect(() => {
     const timer = window.setInterval(() => setActiveIndex((current) => (current + 1) % carouselProducts.length), 6000)
     return () => window.clearInterval(timer)
   }, [carouselProducts.length])
+  useEffect(() => {
+    setCarouselImage(product.images[Math.floor(Math.random() * product.images.length)])
+  }, [activeIndex, product])
   function moveCarousel(direction) {
     setActiveIndex((current) => (current + direction + carouselProducts.length) % carouselProducts.length)
   }
@@ -162,7 +166,7 @@ function HeroCarousel() {
     if (Math.abs(distance) > 45) moveCarousel(distance < 0 ? 1 : -1)
     setDragStart(null)
   }
-  return <div className="hero-carousel" onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} onPointerCancel={() => setDragStart(null)}><a className="hero-carousel-link" href={'#produto/' + product.slug} aria-label={'Acessar ' + product.name} aria-live="polite"><span className="hero-carousel-image"><img src={product.images[0]} alt={product.name} /></span><span className="hero-carousel-copy"><small>{product.category}</small><strong>{product.name}</strong><em><Icon name="eye" size={15} />acessar item</em></span></a><button className="hero-carousel-next" type="button" onPointerDown={(event) => event.stopPropagation()} onClick={() => moveCarousel(1)} aria-label="Próximo anúncio"><Icon name="arrow" size={20} /></button><div className="hero-carousel-dots" aria-label="Anúncios do carrossel">{carouselProducts.map((item, index) => <button key={item.id} className={index === activeIndex ? 'hero-carousel-dot is-active' : 'hero-carousel-dot'} type="button" onPointerDown={(event) => event.stopPropagation()} onClick={() => setActiveIndex(index)} aria-label={'Ver anúncio ' + (index + 1)} aria-current={index === activeIndex ? 'true' : undefined} />)}</div></div>
+  return <div className="hero-carousel" onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} onPointerCancel={() => setDragStart(null)}><a className="hero-carousel-link" href={'#produto/' + product.slug} aria-label={'Acessar ' + product.name} aria-live="polite"><span className="hero-carousel-image"><img src={carouselImage} alt={product.name} /></span><span className="hero-carousel-copy"><small>{product.category}</small><strong>{product.name}</strong><em><Icon name="eye" size={15} />acessar item</em></span></a><button className="hero-carousel-next" type="button" onPointerDown={(event) => event.stopPropagation()} onClick={() => moveCarousel(1)} aria-label="Próximo anúncio"><Icon name="arrow" size={20} /></button><div className="hero-carousel-dots" aria-label="Anúncios do carrossel">{carouselProducts.map((item, index) => <button key={item.id} className={index === activeIndex ? 'hero-carousel-dot is-active' : 'hero-carousel-dot'} type="button" onPointerDown={(event) => event.stopPropagation()} onClick={() => setActiveIndex(index)} aria-label={'Ver anúncio ' + (index + 1)} aria-current={index === activeIndex ? 'true' : undefined} />)}</div></div>
 }
 
 function CategoryBubble({ category }) {
@@ -170,9 +174,7 @@ function CategoryBubble({ category }) {
 }
 
 function CategoryStrip() {
-  const accessories = categoryCards.filter((category) => category.value !== 'Maquiagens')
-  const cosmetics = categoryCards.filter((category) => category.value === 'Maquiagens')
-  return <section className="category-strip" aria-labelledby="category-title"><div className="container category-strip-inner"><div className="category-group"><p id="category-title" className="eyebrow">Acessórios</p><div className="category-bubbles">{accessories.map((category) => <CategoryBubble key={category.slug} category={category} />)}</div></div><div className="category-group"><p className="eyebrow">Cosméticos</p><div className="category-bubbles">{cosmetics.map((category) => <CategoryBubble key={category.slug} category={category} />)}</div></div></div></section>
+  return <section className="category-strip" aria-labelledby="category-title"><div className="container category-strip-inner"><p id="category-title" className="eyebrow">Categorias</p><div className="category-bubbles">{categoryCards.map((category) => <CategoryBubble key={category.slug} category={category} />)}</div></div></section>
 }
 
 function HomePage({ category, query, onSelectCategory }) {
