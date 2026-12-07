@@ -64,6 +64,7 @@ function Icon({ name, size = 18 }) {
   const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.7', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
   const paths = {
     arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
+    arrowLeft: <><path d="M19 12H5" /><path d="m11 6-6 6 6 6" /></>,
     cart: <><path d="M4 5h2l1.7 9.2a2 2 0 0 0 2 1.6h6.8a2 2 0 0 0 1.9-1.4L20 8H7" /><circle cx="10" cy="20" r="1" /><circle cx="17" cy="20" r="1" /></>,
     chevron: <path d="m6 9 6 6 6-6" />,
     close: <><path d="m6 6 12 12" /><path d="m18 6-12 12" /></>,
@@ -187,17 +188,25 @@ function HomePage({ category, query, onSelectCategory }) {
 function CategoryPage({ value }) {
   const filteredProducts = products.filter((product) => value === 'Tudo' || product.category === value)
   const label = categoryLabel(value)
-  return <main className="catalog-page" id="conteudo"><section className="catalog-page-heading"><div className="container"><p className="eyebrow">catálogo</p><h1>Catálogo - {label}</h1></div></section><section className="collection-section section-space"><div className="container">{filteredProducts.length > 0 ? <div className="product-grid">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>Nada por aqui ainda.</h3><p>Essa categoria entra em breve. Volte ao catálogo para continuar olhando a coleção atual.</p><a className="button button-outline" href="#colecao">voltar ao catálogo</a></div>}</div></section></main>
+  return <main className="catalog-page" id="conteudo"><section className="catalog-page-heading"><div className="container"><PageBackButton /><p className="eyebrow">catálogo</p><h1>Catálogo - {label}</h1></div></section><section className="collection-section section-space"><div className="container">{filteredProducts.length > 0 ? <div className="product-grid">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>Nada por aqui ainda.</h3><p>Essa categoria entra em breve. Volte ao catálogo para continuar olhando a coleção atual.</p><a className="button button-outline" href="#colecao">voltar ao catálogo</a></div>}</div></section></main>
+}
+
+function PageBackButton() {
+  function goBack() {
+    if (window.history.length > 1) window.history.back()
+    else window.location.hash = 'top'
+  }
+  return <button className="page-back-button" type="button" onClick={goBack} aria-label="Voltar para a página anterior"><Icon name="arrowLeft" size={24} /></button>
 }
 
 function ProductDetail({ product }) {
   const [selectedImage, setSelectedImage] = useState(product.images[0])
   useEffect(() => setSelectedImage(product.images[0]), [product.slug, product.images])
-  return <main className="product-detail-page" id="conteudo"><div className="container product-breadcrumb"><a className="text-small" href="#colecao">← voltar para o catálogo</a><span className="text-small">{product.category}</span></div><section className="container product-simple-grid" aria-labelledby="product-title"><div className="product-gallery"><div className="product-detail-main-image"><img src={selectedImage} alt={product.name + ', imagem do produto'} /></div>{product.images.length > 1 && <div className="product-thumbnails" aria-label="Galeria do produto">{product.images.map((image, index) => <button key={image} className={selectedImage === image ? 'product-thumbnail is-selected' : 'product-thumbnail'} type="button" onClick={() => setSelectedImage(image)} aria-label={`Ver imagem ${index + 1} de ${product.name}`}><img src={image} alt="" /></button>)}</div>}</div><div className="product-detail-copy"><p className="eyebrow">{product.category}</p><h1 id="product-title">{product.name}</h1><ProductPrice product={product} detail /><p className="product-lead">{leadDescription(product.description)}</p><div className="detail-actions"><a className="button button-outline" href={product.buyUrl} target="_blank" rel="noreferrer">Comprar pelo Mercado Livre</a></div><p className="purchase-note">Compra disponível pelo anúncio do Mercado Livre.</p></div></section></main>
+  return <main className="product-detail-page" id="conteudo"><div className="container product-breadcrumb"><PageBackButton /><span className="text-small">{product.category}</span></div><section className="container product-simple-grid" aria-labelledby="product-title"><div className="product-gallery"><div className="product-detail-main-image"><img src={selectedImage} alt={product.name + ', imagem do produto'} /></div>{product.images.length > 1 && <div className="product-thumbnails" aria-label="Galeria do produto">{product.images.map((image, index) => <button key={image} className={selectedImage === image ? 'product-thumbnail is-selected' : 'product-thumbnail'} type="button" onClick={() => setSelectedImage(image)} aria-label={`Ver imagem ${index + 1} de ${product.name}`}><img src={image} alt="" /></button>)}</div>}</div><div className="product-detail-copy"><p className="eyebrow">{product.category}</p><h1 id="product-title">{product.name}</h1><ProductPrice product={product} detail /><p className="product-lead">{leadDescription(product.description)}</p><div className="detail-actions"><a className="button button-outline" href={product.buyUrl} target="_blank" rel="noreferrer">Comprar pelo Mercado Livre</a></div><p className="purchase-note">Compra disponível pelo anúncio do Mercado Livre.</p></div></section></main>
 }
 
 function AboutPage() {
-  return <main className="content-page" id="conteudo"><div className="container narrow-content"><p className="eyebrow">kyullia</p><h1>O que é a loja Kyullia?</h1><p>A Kyullia é um espaço para quem encontra beleza no lado alternativo do movimento, da imagem e da expressão.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate, neque sed fermentum porttitor, justo lectus volutpat lectus, vitae facilisis erat eros non libero. Integer finibus, velit at porta convallis, nisl lacus fermentum nibh, vitae luctus lorem justo a massa.</p><a className="text-link" href="#top">voltar para o início <Icon name="arrow" size={16} /></a></div></main>
+  return <main className="content-page" id="conteudo"><div className="container narrow-content"><PageBackButton /><p className="eyebrow">kyullia</p><h1>O que é a loja Kyullia?</h1><p>A Kyullia é um espaço para quem encontra beleza no lado alternativo do movimento, da imagem e da expressão.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate, neque sed fermentum porttitor, justo lectus volutpat lectus, vitae facilisis erat eros non libero. Integer finibus, velit at porta convallis, nisl lacus fermentum nibh, vitae luctus lorem justo a massa.</p><a className="text-link" href="#top">voltar para o início <Icon name="arrow" size={16} /></a></div></main>
 }
 
 function CartDrawer({ open, cart, onClose, onChangeQuantity, onRemove, onClear }) {
