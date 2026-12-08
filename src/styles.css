@@ -118,7 +118,7 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .button-outline { border-color: var(--border-strong); color: var(--text-primary); background: transparent; }
 .button-outline:hover { border-color: var(--accent-primary-hover); color: var(--accent-primary-hover); }
 
-.category-strip { border-bottom: 1px solid var(--border-subtle); background: #210913; }
+.category-strip { border-bottom: 1px solid var(--border-subtle); background-color: #210913; background-image: linear-gradient(rgba(33, 9, 19, .72), rgba(33, 9, 19, .72)), url('/category-wine-texture.png'); background-position: center, center; background-size: cover, 320px; background-repeat: no-repeat, repeat; }
 .category-strip-inner { display: block; padding-block: 34px 42px; }
 .category-strip-inner > .eyebrow { margin-bottom: 22px; text-align: center; text-transform: none; }
 .category-strip-inner > .eyebrow, .product-detail-copy > .eyebrow { color: var(--text-primary); }
