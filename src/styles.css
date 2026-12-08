@@ -7,8 +7,8 @@
   --ref-panel-bright: oklch(23% 0.022 70);
   --ref-paper: oklch(94% 0.018 80);
   --ref-muted: oklch(69% 0.018 78);
-  --ref-logo-red: #800101;
-  --ref-logo-red-bright: #b80808;
+  --ref-logo-red: #4B101E;
+  --ref-logo-red-bright: #4B101E;
   --ref-acid: oklch(87% 0.14 105);
   --surface-page: var(--ref-void);
   --surface-raised: var(--ref-ink);
@@ -165,7 +165,7 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .empty-state { display: grid; place-items: center; gap: 15px; min-height: 300px; padding: 45px; border: 1px dashed var(--border-strong); text-align: center; }
 .empty-state-mark { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid var(--accent-primary); border-radius: 50%; color: var(--accent-primary-hover); font-family: var(--font-family-serif); font-size: 1.7rem; }
 .empty-state p { max-width: 370px; color: var(--text-muted); }
-.page-back-button { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 26px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #650008 0%, #b30d1d 52%, #f0443f 100%); box-shadow: 0 8px 20px color-mix(in oklab, var(--accent-primary) 28%, transparent); transition: transform .2s ease, filter .2s ease; }
+.page-back-button { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 26px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: #4B101E; box-shadow: 0 8px 20px color-mix(in oklab, var(--accent-primary) 28%, transparent); transition: transform .2s ease, filter .2s ease; }
 .page-back-button:hover { filter: brightness(1.13); transform: translateY(-2px); }
 
 .product-detail-page { padding-bottom: 80px; }
