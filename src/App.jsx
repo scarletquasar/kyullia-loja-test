@@ -136,9 +136,9 @@ function MarketplaceButton({ product }) {
   return <a className="marketplace-button" href={product.buyUrl} target="_blank" rel="noreferrer" aria-label={`Abrir ${product.name} no Mercado Livre`}><img src={assetUrl('/mercado-livre-logo.png')} alt="" /></a>
 }
 
-function ProductCard({ product }) {
+function ProductCard({ product, index = 0 }) {
   const productHref = '#produto/' + product.slug
-  return <article className="product-card"><a className="product-image-wrap" href={productHref} aria-label={'Ver detalhes de ' + product.name}><img src={product.images[0]} alt={product.name + ', ' + product.category} loading="lazy" decoding="async" /></a><div className="product-info"><small className="product-category">{product.category}</small><h3><a href={productHref}>{product.name}</a></h3><div className="product-price-line"><ProductPrice product={product} /><MarketplaceButton product={product} /></div></div></article>
+  return <article className="product-card product-card-reveal" style={{ '--reveal-index': index }}><a className="product-image-wrap" href={productHref} aria-label={'Ver detalhes de ' + product.name}><img src={product.images[0]} alt={product.name + ', ' + product.category} loading="lazy" decoding="async" /></a><div className="product-info"><small className="product-category">{product.category}</small><h3><a href={productHref}>{product.name}</a></h3><div className="product-price-line"><ProductPrice product={product} /><MarketplaceButton product={product} /></div></div></article>
 }
 
 function HeroCarousel() {
@@ -183,14 +183,14 @@ function HomePage({ category, query, onSelectCategory }) {
   return <main id="conteudo">
     <section className="hero-section" aria-labelledby="hero-title"><div className="container hero-grid"><a className="hero-side-link" href="#sobre" aria-label="O que é a loja Kyullia?">O que é a loja Kyullia? <Icon name="arrow" size={16} /></a><div className="hero-copy"><h1 id="hero-title">Kyullia</h1></div><HeroCarousel /></div></section>
     <CategoryStrip />
-    <section className="collection-section section-space" id="colecao" aria-labelledby="collection-title"><div className="container"><div className="section-heading"><h2 id="collection-title">Catálogo</h2></div>{filteredProducts.length > 0 ? <div className="product-grid">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>Nada por aqui ainda.</h3><p>Essa categoria entra em breve. Volte para o início e continue olhando a coleção atual.</p></div>}</div></section>
+    <section className="collection-section section-space" id="colecao" aria-labelledby="collection-title"><div className="container"><div className="section-heading"><h2 id="collection-title">Catálogo</h2></div>{filteredProducts.length > 0 ? <div key={`home-products-${category}-${normalizedQuery}`} className="product-grid">{filteredProducts.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>Nada por aqui ainda.</h3><p>Essa categoria entra em breve. Volte para o início e continue olhando a coleção atual.</p></div>}</div></section>
   </main>
 }
 
 function CategoryPage({ value }) {
   const filteredProducts = products.filter((product) => value === 'Tudo' || product.category === value)
   const label = categoryLabel(value)
-  return <main className="catalog-page" id="conteudo"><section className="catalog-page-heading"><div className="container"><PageBackButton /><p className="eyebrow">catálogo</p><h1>Catálogo - {label}</h1></div></section><section className="collection-section section-space"><div className="container">{filteredProducts.length > 0 ? <div className="product-grid">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>Nada por aqui ainda.</h3><p>Essa categoria entra em breve. Volte ao catálogo para continuar olhando a coleção atual.</p></div>}</div></section></main>
+  return <main className="catalog-page" id="conteudo"><section className="catalog-page-heading"><div className="container"><PageBackButton /><p className="eyebrow">catálogo</p><h1>Catálogo - {label}</h1></div></section><section className="collection-section section-space"><div className="container">{filteredProducts.length > 0 ? <div key={`category-products-${value}`} className="product-grid">{filteredProducts.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>Nada por aqui ainda.</h3><p>Essa categoria entra em breve. Volte ao catálogo para continuar olhando a coleção atual.</p></div>}</div></section></main>
 }
 
 function PageBackButton() {
