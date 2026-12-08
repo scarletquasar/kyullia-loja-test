@@ -10,7 +10,7 @@
   --ref-logo-red: #800101;
   --ref-logo-red-bright: #b80808;
   --ref-acid: oklch(87% 0.14 105);
-  --surface-page: var(--ref-void);
+  --surface-page: #2F0A14;
   --surface-raised: var(--ref-ink);
   --surface-card: var(--ref-panel);
   --surface-card-hover: var(--ref-panel-bright);
@@ -118,7 +118,7 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .button-outline { border-color: var(--border-strong); color: var(--text-primary); background: transparent; }
 .button-outline:hover { border-color: var(--accent-primary-hover); color: var(--accent-primary-hover); }
 
-.category-strip { border-bottom: 1px solid var(--border-subtle); background: #2F0A14; }
+.category-strip { border-bottom: 1px solid var(--border-subtle); background: var(--surface-raised); }
 .category-strip-inner { display: block; padding-block: 34px 42px; }
 .category-strip-inner > .eyebrow { margin-bottom: 22px; text-align: center; text-transform: none; }
 .category-strip-inner > .eyebrow, .product-detail-copy > .eyebrow { color: var(--text-primary); }
