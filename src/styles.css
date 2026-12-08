@@ -201,21 +201,21 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .about-page .narrow-content h1 { margin-top: 0; margin-bottom: 58px; font-family: "Inknut Antiqua", Georgia, serif; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
 .about-page .narrow-content > p { max-width: 760px; margin-inline: auto; text-align: left; font-family: "Poppins", sans-serif; font-weight: 400; }
 .about-page .narrow-content strong { color: var(--text-primary); font-weight: 700; }
-.about-page .narrow-content em { font-family: "Poppins", sans-serif; font-style: italic !important; }
+.about-page .narrow-content em { font-family: "Poppins", sans-serif; font-style: oblique 16deg !important; }
 .about-page .narrow-content a { color: var(--accent-primary-hover); font-weight: 700; text-decoration: none; }
 .about-page .narrow-content a:hover { color: var(--accent-primary-hover); }
 .text-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 35px; padding-bottom: 5px; border-bottom: 1px solid currentColor; }
 .text-link:hover { color: var(--accent-secondary); }
 
-.side-panel-backdrop, .cart-backdrop { position: fixed; inset: 0; z-index: 35; padding: 0; border: 0; background: color-mix(in oklab, var(--ref-void) 72%, transparent); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.side-panel-backdrop, .cart-backdrop { position: fixed; inset: 0; z-index: 100; width: 100vw; height: 100vh; padding: 0; border: 0; border-radius: 0; background: rgba(0, 0, 0, .76); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
 .side-panel-backdrop.is-open, .cart-backdrop.is-open { opacity: 1; pointer-events: auto; }
-.side-panel { position: fixed; left: 0; top: 0; bottom: 0; z-index: 40; width: min(360px, calc(100% - 44px)); padding: 34px 30px; border-right: 1px solid var(--border-strong); background: var(--ref-ink); transform: translateX(-105%); transition: transform .3s ease; }
+.side-panel { position: fixed; left: 0; top: 0; bottom: 0; z-index: 110; width: min(360px, calc(100% - 44px)); padding: 34px 30px; border-right: 1px solid var(--border-strong); background: var(--ref-ink); transform: translateX(-105%); transition: transform .3s ease; }
 .side-panel.is-open { transform: translateX(0); }
 .side-panel-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 25px; border-bottom: 1px solid var(--border-subtle); }
 .side-panel > a { display: block; padding-block: 24px; border-bottom: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 1.05rem; }
 .side-panel > a:hover { color: var(--accent-primary-hover); }
 
-.cart-drawer { position: fixed; right: 0; top: 0; bottom: 0; z-index: 45; display: flex; flex-direction: column; width: min(460px, calc(100% - 28px)); padding: 30px; background: var(--ref-ink); box-shadow: -18px 0 50px color-mix(in oklab, var(--ref-void) 70%, transparent); transform: translateX(105%); transition: transform .3s ease; }
+.cart-drawer { position: fixed; right: 0; top: 0; bottom: 0; z-index: 115; display: flex; flex-direction: column; width: min(460px, calc(100% - 28px)); padding: 30px; background: var(--ref-ink); box-shadow: -18px 0 50px color-mix(in oklab, var(--ref-void) 70%, transparent); transform: translateX(105%); transition: transform .3s ease; }
 .cart-drawer.is-open { transform: translateX(0); }
 .cart-drawer-top { display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--border-subtle); }
 .cart-drawer-top h2 { margin-top: 8px; font-size: 3.2rem; }
