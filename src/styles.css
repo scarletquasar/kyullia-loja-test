@@ -127,11 +127,11 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .category-bubbles { display: grid; grid-template-columns: repeat(8, minmax(78px, 1fr)); gap: 18px; max-width: 1120px; margin-inline: auto; }
 .category-bubble { display: grid; justify-items: center; gap: 10px; color: var(--text-muted); text-align: center; }
 .category-bubble:hover { color: var(--text-primary); }
-.category-bubble-image { display: block; width: 104px; height: 104px; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: 50%; background: var(--surface-card); }
+.category-bubble-image { display: block; width: 104px; height: 104px; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: 50%; background: var(--surface-card); transition: border-color .2s ease, border-width .2s ease; }
 .category-bubble-image img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.26) saturate(.72) brightness(.82); transition: transform .35s ease, filter .35s ease; }
 .category-bubble-image.is-logo img { object-fit: contain; padding: 12px; background: var(--ref-paper); filter: none; }
-.category-bubble:hover .category-bubble-image { border-color: var(--accent-primary-hover); }
-.category-bubble:hover .category-bubble-image img { transform: scale(1.08); filter: grayscale(.02) saturate(.92) brightness(.95); }
+.category-bubble:hover .category-bubble-image { border: 3px solid var(--accent-primary-hover); }
+.category-bubble:hover .category-bubble-image img { transform: none; filter: grayscale(.02) saturate(.92) brightness(.95); }
 .category-bubble > span:last-child { font-size: .92rem; }
 
 .catalog-page-heading { padding-block: 92px 42px; border-bottom: 1px solid var(--border-subtle); }
