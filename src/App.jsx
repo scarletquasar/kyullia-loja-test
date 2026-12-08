@@ -144,18 +144,25 @@ function ProductCard({ product, index = 0 }) {
 function HeroCarousel() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [dragStart, setDragStart] = useState(null)
+  const [carouselDirection, setCarouselDirection] = useState(1)
   const carouselProducts = products.slice(0, 5)
   const product = carouselProducts[activeIndex]
   const [carouselImage, setCarouselImage] = useState(() => product.images[Math.floor(Math.random() * product.images.length)])
   useEffect(() => {
-    const timer = window.setInterval(() => setActiveIndex((current) => (current + 1) % carouselProducts.length), 6000)
+    const timer = window.setInterval(() => moveCarousel(1), 6000)
     return () => window.clearInterval(timer)
   }, [carouselProducts.length])
   useEffect(() => {
     setCarouselImage(product.images[Math.floor(Math.random() * product.images.length)])
   }, [activeIndex, product])
   function moveCarousel(direction) {
+    setCarouselDirection(direction)
     setActiveIndex((current) => (current + direction + carouselProducts.length) % carouselProducts.length)
+  }
+  function selectCarousel(index) {
+    if (index === activeIndex) return
+    setCarouselDirection(index > activeIndex ? 1 : -1)
+    setActiveIndex(index)
   }
   function handlePointerDown(event) {
     setDragStart(event.clientX)
@@ -166,7 +173,7 @@ function HeroCarousel() {
     if (Math.abs(distance) > 45) moveCarousel(distance < 0 ? 1 : -1)
     setDragStart(null)
   }
-  return <div className="hero-carousel" onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} onPointerCancel={() => setDragStart(null)}><a className="hero-carousel-link" href={'#produto/' + product.slug} aria-label={'Acessar ' + product.name} aria-live="polite"><span className="hero-carousel-image"><img src={carouselImage} alt={product.name} /></span><span className="hero-carousel-copy"><small>{product.category}</small><strong>{product.name}</strong><em><Icon name="eye" size={16} />acessar item</em></span></a><button className="hero-carousel-next" type="button" onPointerDown={(event) => event.stopPropagation()} onClick={() => moveCarousel(1)} aria-label="Próximo anúncio"><Icon name="arrow" size={20} /></button><div className="hero-carousel-dots" aria-label="Anúncios do carrossel">{carouselProducts.map((item, index) => <button key={item.id} className={index === activeIndex ? 'hero-carousel-dot is-active' : 'hero-carousel-dot'} type="button" onPointerDown={(event) => event.stopPropagation()} onClick={() => setActiveIndex(index)} aria-label={'Ver anúncio ' + (index + 1)} aria-current={index === activeIndex ? 'true' : undefined} />)}</div></div>
+  return <div className="hero-carousel" onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} onPointerCancel={() => setDragStart(null)}><a key={product.id} className={carouselDirection > 0 ? 'hero-carousel-link is-next' : 'hero-carousel-link is-previous'} href={'#produto/' + product.slug} aria-label={'Acessar ' + product.name} aria-live="polite"><span className="hero-carousel-image"><img src={carouselImage} alt={product.name} /></span><span className="hero-carousel-copy"><small>{product.category}</small><strong>{product.name}</strong><em><Icon name="eye" size={16} />acessar item</em></span></a><button className="hero-carousel-next" type="button" onPointerDown={(event) => event.stopPropagation()} onClick={() => moveCarousel(1)} aria-label="Próximo anúncio"><Icon name="arrow" size={20} /></button><div className="hero-carousel-dots" aria-label="Anúncios do carrossel">{carouselProducts.map((item, index) => <button key={item.id} className={index === activeIndex ? 'hero-carousel-dot is-active' : 'hero-carousel-dot'} type="button" onPointerDown={(event) => event.stopPropagation()} onClick={() => selectCarousel(index)} aria-label={'Ver anúncio ' + (index + 1)} aria-current={index === activeIndex ? 'true' : undefined} />)}</div></div>
 }
 
 function CategoryBubble({ category, index = 0 }) {
