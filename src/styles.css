@@ -308,7 +308,15 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
   .marketplace-button { width: 29px; height: 29px; flex-basis: 29px; }
   .product-breadcrumb { align-items: flex-start; flex-direction: column; gap: 8px; }
   .product-simple-grid { padding-top: 28px; }
-  .product-detail-copy h1 { font-size: clamp(3.1rem, 16vw, 5rem); }
+  .site-footer-page { display: none; }
+  .product-detail-copy { display: contents; }
+  .product-detail-copy > .eyebrow { order: 1; width: 100%; margin-top: 8px; text-align: center; }
+  .product-detail-copy > h1 { order: 2; width: 100%; max-width: 100%; margin: 10px auto 22px; font-size: clamp(2.15rem, 10vw, 3.5rem); line-height: 1; letter-spacing: -.03em; overflow-wrap: anywhere; text-align: center; }
+  .product-gallery { order: 3; width: 100%; }
+  .product-detail-copy > .detail-price { order: 4; margin-top: 24px; text-align: center; }
+  .product-detail-copy > .product-detail-sections { order: 5; width: 100%; }
+  .product-detail-copy > .detail-actions { order: 6; width: 100%; }
+  .product-detail-copy > .purchase-note { order: 7; width: 100%; text-align: center; }
   .product-thumbnails { grid-template-columns: repeat(4, 1fr); }
   .content-page { padding: 46px 0 80px; }
   .narrow-content h1 { font-size: clamp(3.4rem, 17vw, 6rem); }
