@@ -184,16 +184,11 @@ function CategoryStrip() {
   return <section className="category-strip" aria-labelledby="category-title"><div className="container category-strip-inner"><p id="category-title" className="eyebrow">Categorias</p><div className="category-bubbles">{categoryCards.map((category, index) => <CategoryBubble key={category.slug} category={category} index={index} />)}</div></div></section>
 }
 
-function FutureReleases() {
-  const [open, setOpen] = useState(false)
-  return <div className="future-releases" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onFocus={() => setOpen(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}><button className={open ? 'future-releases-toggle is-open' : 'future-releases-toggle'} type="button" aria-expanded={open} onClick={() => setOpen((current) => !current)}><span>em breve/eventualmente:</span><Icon name="arrow" size={15} /></button><div className={open ? 'future-releases-panel is-open' : 'future-releases-panel'} aria-hidden={!open}><ul><li>ecobags com arte própria;</li><li>kits de maquiagem;</li><li>patches de bandas;</li><li>mais acessórios.</li></ul></div></div>
-}
-
 function HomePage({ category, query, onSelectCategory }) {
   const normalizedQuery = normalizeSearchText(query.trim())
   const filteredProducts = products.filter((product) => (category === 'Tudo' || product.category === category) && (!normalizedQuery || normalizeSearchText(`${product.name} ${product.category}`).includes(normalizedQuery)))
   return <main id="conteudo">
-    <section className="hero-section" aria-labelledby="hero-title"><div className="container hero-grid"><div className="hero-side-stack"><a className="hero-side-link" href="#sobre" aria-label="O que é a loja Kyullia?">O que é a loja Kyullia?</a><FutureReleases /></div><div className="hero-copy"><h1 id="hero-title">Kyullia</h1></div><HeroCarousel /></div></section>
+    <section className="hero-section" aria-labelledby="hero-title"><div className="container hero-grid"><div className="hero-side-stack"><a className="hero-side-link" href="#sobre" aria-label="O que é a loja Kyullia?">O que é a loja Kyullia?</a></div><div className="hero-copy"><h1 id="hero-title">Kyullia</h1></div><HeroCarousel /></div></section>
     <CategoryStrip />
     <section className="collection-section section-space" id="colecao" aria-labelledby="collection-title"><div className="container"><div className="section-heading"><h2 id="collection-title">Catálogo</h2></div>{filteredProducts.length > 0 ? <div key={`home-products-${category}-${normalizedQuery}`} className="product-grid">{filteredProducts.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}</div> : <div className="empty-state"><span className="empty-state-mark">K</span><h3>Nada por aqui ainda.</h3><p>Essa categoria entra em breve. Volte para o início e continue olhando a coleção atual.</p></div>}</div></section>
   </main>
