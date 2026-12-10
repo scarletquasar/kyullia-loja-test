@@ -81,7 +81,7 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .hub-nav { border-top: 1px solid var(--border-subtle); }
 .hub-nav-inner { display: flex; align-items: center; justify-content: center; gap: 34px; min-height: 50px; }
 .hub-link { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 15px 0 13px; border: 0; color: var(--text-muted); background: transparent; font-size: .76rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-.hub-link::after { content: ""; position: absolute; right: 0; bottom: 5px; left: 0; height: 2px; border-radius: 999px; background: currentColor; transform: scaleX(0); transform-origin: center; transition: transform .28s ease; }
+.hub-link::after { content: ""; position: absolute; right: 0; bottom: 5px; left: 0; height: 2px; border-radius: 999px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .28s ease; }
 .hub-link:hover, .hub-link.is-active { color: var(--text-primary); }
 .hub-link:hover::after, .hub-link:focus-visible::after, .hub-link.is-active::after { transform: scaleX(1); }
 .hub-dropdown { position: relative; }
@@ -95,9 +95,13 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .hero-image-layer { position: absolute; inset: -3%; z-index: 0; background-image: var(--hero-image); background-position: center right; background-repeat: no-repeat; background-size: cover; filter: grayscale(.2) contrast(1.1) brightness(.72) saturate(1.08); transform: scale(1.04); animation: hero-drift 18s ease-in-out infinite alternate; }
 .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(220px, .8fr) minmax(300px, 1.3fr) minmax(280px, 1fr); align-items: center; gap: 34px; min-height: 430px; padding-block: 68px; }
 .hero-side-stack { align-self: start; justify-self: end; display: grid; justify-items: end; gap: 25px; width: min(100%, 270px); font-family: "Fondamento", cursive; }
-.hero-side-link, .future-releases-toggle { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 43px; padding: 9px 18px; border: 1px solid var(--accent-primary-hover); border-radius: 999px; color: var(--accent-primary-hover); background: #000; font-family: inherit; text-align: center; transition: color .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease; }
-.hero-side-link:hover, .future-releases-toggle:hover, .future-releases-toggle:focus-visible { border-color: var(--accent-primary-hover); color: var(--text-primary); background: color-mix(in oklab, var(--accent-primary) 18%, #000); box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent-primary-hover) 32%, transparent); outline: none; }
+.hero-side-link { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 43px; padding: 9px 18px; border: 1px solid var(--text-primary); border-radius: 999px; color: var(--text-primary); background: #000; font-family: inherit; text-align: center; transition: color .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease; }
+.hero-side-link:hover { border-color: var(--accent-primary-hover); color: var(--accent-primary-hover); background: color-mix(in oklab, var(--accent-primary) 18%, #000); box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent-primary-hover) 32%, transparent); }
 .future-releases { width: 100%; }
+.future-releases-toggle { display: inline-flex; align-items: center; justify-content: space-between; width: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; color: var(--text-primary); background: transparent; font-family: inherit; text-align: left; transition: color .2s ease; }
+.future-releases-toggle:hover, .future-releases-toggle:focus-visible, .future-releases-toggle.is-open { color: var(--accent-primary-hover); outline: none; }
+.future-releases-toggle svg { flex: 0 0 auto; transition: transform .22s ease; }
+.future-releases-toggle:hover svg, .future-releases-toggle:focus-visible svg, .future-releases-toggle.is-open svg { transform: rotate(90deg); }
 .future-releases-panel { max-height: 0; overflow: hidden; opacity: 0; transform: translateY(-5px); pointer-events: none; transition: max-height .25s ease, opacity .2s ease, transform .25s ease; }
 .future-releases-panel.is-open { max-height: 180px; opacity: 1; transform: translateY(0); pointer-events: auto; }
 .future-releases-panel ul { display: grid; gap: 7px; margin: 13px 0 0; padding: 0; color: var(--text-muted); font-size: .88rem; line-height: 1.4; list-style: none; text-align: right; }

@@ -186,7 +186,7 @@ function CategoryStrip() {
 
 function FutureReleases() {
   const [open, setOpen] = useState(false)
-  return <div className="future-releases" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onFocus={() => setOpen(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}><button className="future-releases-toggle" type="button" aria-expanded={open} onClick={() => setOpen((current) => !current)}>lançamentos futuros:</button><div className={open ? 'future-releases-panel is-open' : 'future-releases-panel'} aria-hidden={!open}><ul><li>ecobags com arte própria;</li><li>patches de bandas;</li><li>kits de maquiagem;</li></ul></div></div>
+  return <div className="future-releases" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onFocus={() => setOpen(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}><button className={open ? 'future-releases-toggle is-open' : 'future-releases-toggle'} type="button" aria-expanded={open} onClick={() => setOpen((current) => !current)}><span>em breve/eventualmente:</span><Icon name="arrow" size={15} /></button><div className={open ? 'future-releases-panel is-open' : 'future-releases-panel'} aria-hidden={!open}><ul><li>ecobags com arte própria;</li><li>kits de maquiagem;</li><li>patches de bandas;</li><li>mais acessórios.</li></ul></div></div>
 }
 
 function HomePage({ category, query, onSelectCategory }) {
