@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inknut+Antiqua:wght@400;500;600;700&family=Inter:wght@600&family=MedievalSharp&family=Poppins:ital,wght@0,400;1,400&family=UnifrakturMaguntia&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Fondamento&family=Inknut+Antiqua:wght@400;500;600;700&family=Inter:wght@600&family=MedievalSharp&family=Poppins:ital,wght@0,400;1,400&family=UnifrakturMaguntia&display=swap');
 
 :root {
   --ref-void: oklch(11% 0.012 70);
@@ -93,7 +93,7 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .hero-section::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: none; }
 .hero-image-layer { position: absolute; inset: -3%; z-index: 0; background-image: var(--hero-image); background-position: center right; background-repeat: no-repeat; background-size: cover; filter: grayscale(.2) contrast(1.1) brightness(.72) saturate(1.08); transform: scale(1.04); animation: hero-drift 18s ease-in-out infinite alternate; }
 .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(220px, .8fr) minmax(300px, 1.3fr) minmax(280px, 1fr); align-items: center; gap: 34px; min-height: 430px; padding-block: 68px; }
-.hero-side-stack { align-self: start; justify-self: end; display: grid; justify-items: end; gap: 25px; width: min(100%, 270px); }
+.hero-side-stack { align-self: start; justify-self: end; display: grid; justify-items: end; gap: 25px; width: min(100%, 270px); font-family: "Fondamento", cursive; }
 .hero-side-link { display: inline-flex; align-items: center; gap: 9px; width: fit-content; height: auto; margin-top: 0; padding-bottom: 7px; border: 0; border-bottom: 1px solid var(--border-strong); border-radius: 0; color: var(--text-primary); background: transparent; transition: color .2s ease, border-color .2s ease, transform .2s ease; }
 .hero-side-link:hover { color: var(--accent-primary-hover); border-color: var(--accent-primary-hover); transform: translateY(-2px); }
 .future-releases { width: 100%; }
