@@ -40,8 +40,6 @@ const categoryCards = [
   { label: 'Colares', value: 'Colares', slug: 'colares', image: '/products/colar-ankh/01-fundo-vermelho.jpg', imageAlt: 'Colar de cruz ansata' },
   { label: 'Correntes', value: 'Correntes', slug: 'correntes', image: '/products/corrente-pentagrama/01-corrente-tripla-pentagrama.png', imageAlt: 'Corrente tripla de pentagrama' },
   { label: 'Luvas', value: 'Luvas', slug: 'luvas', image: '/products/luvas-arrastao/01-luvas-arrastao.jpg', imageAlt: 'Luvas longas arrastão' },
-  { label: 'Pulseiras', value: 'Pulseiras', slug: 'pulseiras', image: '/kyullia-hero-bracelets.png', imageAlt: 'Pulseiras góticas' },
-  { label: 'Anéis', value: 'Anéis', slug: 'aneis', image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=500&q=80', imageAlt: 'Anel prateado' },
 ]
 
 const categoryValuesBySlug = Object.fromEntries(categoryCards.map((item) => [item.slug, item.value]))
