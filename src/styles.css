@@ -192,6 +192,7 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .product-detail-copy h1 { max-width: 520px; margin: 18px auto 0; font-size: clamp(2.7rem, 5.5vw, 6.5rem); line-height: .88; }
 .product-detail-copy h1 { font-family: "Cinzel", Georgia, serif; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
 .product-detail-copy .detail-price { margin: 25px auto 0; text-align: center; }
+.detail-shipping { margin-top: 4px; color: var(--text-muted); font-size: .9rem; text-align: center; }
 .product-detail-sections { display: grid; gap: 18px; margin-top: 28px; }
 .detail-section-title { color: var(--text-primary); font-size: 1rem; }
 .detail-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
@@ -314,9 +315,10 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
   .product-detail-copy > h1 { order: 2; width: 100%; max-width: 100%; margin: 10px auto 22px; font-size: clamp(2.15rem, 10vw, 3.5rem); line-height: 1; letter-spacing: -.03em; overflow-wrap: anywhere; text-align: center; }
   .product-gallery { order: 3; width: 100%; }
   .product-detail-copy > .detail-price { order: 4; margin-top: 24px; text-align: center; }
-  .product-detail-copy > .product-detail-sections { order: 5; width: 100%; }
-  .product-detail-copy > .detail-actions { order: 6; width: 100%; }
-  .product-detail-copy > .purchase-note { order: 7; width: 100%; text-align: center; }
+  .product-detail-copy > .detail-shipping { order: 5; width: 100%; }
+  .product-detail-copy > .product-detail-sections { order: 6; width: 100%; }
+  .product-detail-copy > .detail-actions { order: 7; width: 100%; }
+  .product-detail-copy > .purchase-note { order: 8; width: 100%; text-align: center; }
   .product-thumbnails { grid-template-columns: repeat(4, 1fr); }
   .content-page { padding: 46px 0 80px; }
   .narrow-content h1 { font-size: clamp(3.4rem, 17vw, 6rem); }
