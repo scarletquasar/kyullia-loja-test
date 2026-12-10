@@ -149,9 +149,9 @@ function HeroCarousel() {
   const product = carouselProducts[activeIndex]
   const [carouselImage, setCarouselImage] = useState(() => product.images[Math.floor(Math.random() * product.images.length)])
   useEffect(() => {
-    const timer = window.setInterval(() => moveCarousel(1), 6000)
-    return () => window.clearInterval(timer)
-  }, [carouselProducts.length])
+    const timer = window.setTimeout(() => moveCarousel(1), 6000)
+    return () => window.clearTimeout(timer)
+  }, [activeIndex, carouselProducts.length])
   useEffect(() => {
     setCarouselImage(product.images[Math.floor(Math.random() * product.images.length)])
   }, [activeIndex, product])
