@@ -13,6 +13,7 @@
   --surface-page: #2F0A14;
   --surface-header: #000;
   --surface-contrast: #000;
+  --surface-footer: var(--ref-ink);
   --surface-raised: var(--ref-ink);
   --surface-card: var(--ref-panel);
   --surface-card-hover: var(--ref-panel-bright);
@@ -39,8 +40,19 @@
 [data-theme='light'] {
   --surface-page: #A57FA5;
   --surface-contrast: #A7ACA8;
+  --surface-header: #555452;
+  --surface-footer: #555452;
+  --text-primary: #000;
+  --text-muted: #000;
+  --accent-primary-hover: #000;
+  --border-subtle: color-mix(in oklab, #000 20%, transparent);
+  --border-strong: color-mix(in oklab, #000 36%, transparent);
   color-scheme: light;
 }
+
+[data-theme='light'] .hero-copy h1,
+[data-theme='light'] .hero-side-link { color: var(--ref-paper); }
+[data-theme='light'] .hero-side-link { border-bottom-color: var(--ref-paper); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--surface-page); background-image: none; }
@@ -258,7 +270,7 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
 .cart-summary .button { width: 100%; }
 .cart-empty { display: grid; place-items: center; gap: 16px; height: 100%; color: var(--text-muted); text-align: center; }
 
-.site-footer { padding-top: 70px; padding-bottom: 28px; background: var(--ref-ink); color: var(--ref-paper); }
+.site-footer { padding-top: 70px; padding-bottom: 28px; background: var(--surface-footer); color: var(--ref-paper); }
 .footer-grid { display: grid; grid-template-columns: 1fr 1fr .7fr; gap: 60px; padding-bottom: 70px; }
 .footer-brand p { margin-top: 22px; color: var(--text-muted); font-size: .95rem; }
 .footer-links > div, .footer-social { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -301,7 +313,7 @@ small, .text-small { font-size: var(--font-size-small); line-height: 1.35; }
   .brand-logo-frame { width: 116px; }
   .header-search-trigger span { display: none; }
   .header-search-area { width: 34px; justify-self: end; }
-  .header-search.is-open { position: absolute; left: 14px; right: 14px; top: 13px; width: auto; background: var(--ref-ink); }
+  .header-search.is-open { position: absolute; left: 14px; right: 14px; top: 13px; width: auto; background: var(--surface-header); }
   .theme-toggle { min-height: 30px; padding-inline: 6px; }
   .theme-toggle-text { display: none; }
   .hub-nav-inner { gap: 20px; }
